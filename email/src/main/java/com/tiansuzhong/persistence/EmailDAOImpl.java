@@ -1,5 +1,6 @@
 package com.tiansuzhong.persistence;
 
+import com.tiansuzhong.properties.EmailBean;
 import com.tiansuzhong.properties.MailConfigBean;
 
 import java.sql.*;
@@ -12,6 +13,7 @@ import org.slf4j.LoggerFactory;
  * @author Tian-Su Zhong
  */
 public class EmailDAOImpl implements EmailDAO {
+
     private final static Logger LOG = LoggerFactory.getLogger(EmailDAOImpl.class);
 
     // This information should be coming from a Properties file
@@ -20,194 +22,114 @@ public class EmailDAOImpl implements EmailDAO {
     private final static String PASSWORD = "Kirbylol7";
 
     /**
-     * Retrieve all the records for the given table and returns the data as an
-     * arraylist of MailConfigBean objects
-     *
-     * @return The arraylist of MailConfigBean objects
-     * @throws java.sql.SQLException
-     */
-    @Override
-    public List<MailConfigBean> findAll() throws SQLException {
-
-        List<MailConfigBean> rows = new ArrayList<>();
-
-        String selectQuery = "SELECT ID, COMMONNAME, LATIN, PH, KH, TEMP, FISHSIZE, SPECIESORIGIN, TANKSIZE, STOCKING, DIET FROM FISH";
-
-        // Using try with resources
-        // This ensures that the objects in the parenthesis () will be closed
-        // when block ends. In this case the Connection, PreparedStatement and
-        // the ResultSet will all be closed.
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-                // You must use PreparedStatements to guard against SQL
-                // Injection
-                PreparedStatement pStatement = connection.prepareStatement(selectQuery);
-                ResultSet resultSet = pStatement.executeQuery()) {
-            while (resultSet.next()) {
-                rows.add(createFishData(resultSet));
-            }
-        }
-        LOG.info("# of records found : " + rows.size());
-        return rows;
-    }
-
-    /**
      * Retrieve one record from the given table based on the primary key
      *
      * @param id
-     * @return The FishData object
+     * @return The MailConfigBean object
      * @throws java.sql.SQLException
      */
     @Override
-    public MailConfigBean findID(int id) throws SQLException {
+    public ArrayList<EmailBean> find(String toFind) throws SQLException {
 
-        MailConfigBean fishData = new MailConfigBean();
+        ArrayList<EmailBean> results = new ArrayList<>();
 
-        String selectQuery = "SELECT ID, COMMONNAME, LATIN, PH, KH, TEMP, FISHSIZE, SPECIESORIGIN, TANKSIZE, STOCKING, DIET FROM FISH WHERE ID = ?";
+        String selectQuery = "SELECT E.id, E.fromEmail, E.subject, E.sendDate, E.textMessage, E.htmlMessage "
+                + "FROM email E "
+                + "JOIN emailToAddress USING (emailId) "
+                + "JOIN addresses AD USING (recipientId) "
+                + "WHERE E.subject = ? OR WHERE AD.address = ?";
 
-        // Using try with resources
-        // Class that implement the Closable interface created in the
-        // parenthesis () will be closed when the block ends.
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-                // You must use PreparedStatements to guard against SQL
-                // Injection
-                PreparedStatement pStatement = connection.prepareStatement(selectQuery);) {
-            // Only object creation statements can be in the parenthesis so
-            // first try-with-resources block ends
-            pStatement.setInt(1, id);
-            // A new try-with-resources block for creating the ResultSet object
-            // begins
-            try (ResultSet resultSet = pStatement.executeQuery()) {
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement pStatement = connection.prepareStatement(selectQuery);) {
+
+            pStatement.setString(1, toFind);
+            pStatement.setString(2, toFind);
+
+            try ( ResultSet resultSet = pStatement.executeQuery()) {
                 if (resultSet.next()) {
-                    fishData = createFishData(resultSet);
+                    results.add(createEmailData(resultSet));
+                    LOG.info("Found " + toFind + "?: " + (createEmailData(resultSet) != null));
                 }
             }
         }
-        LOG.info("Found " + id + "?: " + (fishData != null));
-        return fishData;
+
+        return results;
     }
 
     /**
-     * Retrieve all the records from the given table that share the same value
-     * in the Diet column and returns the data as an arraylist of FishData
-     * objects
-     *
-     * @param diet
-     * @return The arraylist of FishData objects
-     * @throws java.sql.SQLException
-     */
-    
-    /*
-    @Override
-    public List<FishData> findDiet(String diet) throws SQLException {
-
-        List<FishData> rows = new ArrayList<>();
-
-        String selectQuery = "SELECT ID, COMMONNAME, LATIN, PH, KH, TEMP, FISHSIZE, SPECIESORIGIN, TANKSIZE, STOCKING, DIET FROM FISH WHERE DIET = ?";
-
-        // Using try with resources
-        // Class that implement the Closable interface created in the
-        // parenthesis () will be closed when the block ends.
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-                // You must use PreparedStatements to guard against SQL
-                // Injection
-                PreparedStatement pStatement = connection.prepareStatement(selectQuery);) {
-            // Only object creation statements can be in the parenthesis so
-            // first try-with-resources block ends
-            pStatement.setString(1, diet);
-            // A new try-with-resources block begins for creating the ResultSet
-            // object
-            try (ResultSet resultSet = pStatement.executeQuery()) {
-                while (resultSet.next()) {
-                    rows.add(createFishData(resultSet));
-                }
-            }
-        }
-        LOG.info("# of records found : " + rows.size());
-        return rows;
-    }
-    */
-
-    /**
-     * Private method that creates an object of type FishData from the current
+     * Private method that creates an object of type EmailBean from the current
      * record in the ResultSet
      *
      * @param resultSet
-     * @return
+     * @return an EmailBean
      * @throws SQLException
      */
-    private MailConfigBean createFishData(ResultSet resultSet) throws SQLException {
-        FishData fishData = new FishData();
-        fishData.setCommonName(resultSet.getString("COMMONNAME"));
-        fishData.setDiet(resultSet.getString("DIET"));
-        fishData.setKh(resultSet.getString("KH"));
-        fishData.setLatin(resultSet.getString("LATIN"));
-        fishData.setPh(resultSet.getString("PH"));
-        fishData.setFishSize(resultSet.getString("FISHSIZE"));
-        fishData.setSpeciesOrigin(resultSet.getString("SPECIESORIGIN"));
-        fishData.setStocking(resultSet.getString("STOCKING"));
-        fishData.setTankSize(resultSet.getString("TANKSIZE"));
-        fishData.setTemp(resultSet.getString("TEMP"));
-        fishData.setId(resultSet.getInt("ID"));
-        return fishData;
+    private EmailBean createEmailData(ResultSet resultSet) throws SQLException {
+        EmailBean emailBean = new EmailBean();
+
+        emailBean.setId(resultSet.getInt("E.id"));
+        emailBean.setReceivedDate((resultSet.getTimestamp("E.sendDate")).toLocalDateTime());
+        emailBean.email.from(resultSet.getString("E.fromEmail"));
+        emailBean.email.subject(resultSet.getString("E.subject"));
+        emailBean.email.sentDate((resultSet.getTimestamp("E.sendDate")));
+        emailBean.email.textMessage((resultSet.getClob("E.textMessage")).toString());
+        emailBean.email.htmlMessage((resultSet.getClob("E.htmlMessage")).toString());
+
+        //emailBean = setEmailFolders(emailBean);
+        //emailBean = setEmailRecipients(emailBean);
+        //emailBean = setEmailAttach(emailBean);
+        return emailBean;
     }
 
     /**
-     * This method adds a FishData object as a record to the database. The
+     * This method adds a emailBean object as a record to the database. The
      * column list does not include ID as this is an auto increment value in the
      * table.
      *
-     * @param fishData
+     * @param emailBean
      * @return The number of records created, should always be 1
      * @throws SQLException
      */
     @Override
-    public int create(MailConfigBean fishData) throws SQLException {
+    public int create(EmailBean emailBean) throws SQLException {
 
         int result;
-        String createQuery = "INSERT INTO FISH (COMMONNAME, LATIN, PH, KH, TEMP, FISHSIZE, SPECIESORIGIN, TANKSIZE, STOCKING, DIET) VALUES (?,?,?,?,?,?,?,?,?,?)";
+        String createQuery = "INSERT INTO email (fromEmail, subject, sendDate, textMessage, htmlMessage) VALUES (?,?,?,?,?)";
 
-        // Connection is only open for the operation and then immediately closed
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-                // Using a prepared statement to handle the conversion
-                // of special characters in the SQL statement and guard against
-                // SQL Injection
-                PreparedStatement ps = connection.prepareStatement(createQuery, Statement.RETURN_GENERATED_KEYS);) {
-            fillPreparedStatementForFish(ps, fishData);
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(createQuery, Statement.RETURN_GENERATED_KEYS);) {
+
+            fillPreparedStatementForEmail(ps, emailBean);
             result = ps.executeUpdate();
 
-            // Retrieve generated primary key value and assign to bean
-            try (ResultSet rs = ps.getGeneratedKeys();) {
+            try ( ResultSet rs = ps.getGeneratedKeys();) {
                 int recordNum = -1;
                 if (rs.next()) {
                     recordNum = rs.getInt(1);
                 }
-                fishData.setId(recordNum);
+                emailBean.setId(recordNum);
                 LOG.debug("New record ID is " + recordNum);
             }
         }
         LOG.info("# of records created : " + result);
+
+        //result += insertAddresses(emailBean);
+        //result += insertAttach(emailBean);
         return result;
     }
 
     /**
-     * Add the fields from a FishData object to the PreparedString on behalf of
+     * Add the fields from a emailBean object to the PreparedString on behalf of
      * the create/insert method
      *
      * @param ps
-     * @param fishData
+     * @param emailBean
      * @throws SQLException
      */
-    private void fillPreparedStatementForFish(PreparedStatement ps, MailConfigBean fishData) throws SQLException {
-        ps.setString(1, fishData.getCommonName());
-        ps.setString(2, fishData.getLatin());
-        ps.setString(3, fishData.getPh());
-        ps.setString(4, fishData.getKh());
-        ps.setString(5, fishData.getTemp());
-        ps.setString(6, fishData.getFishSize());
-        ps.setString(7, fishData.getSpeciesOrigin());
-        ps.setString(8, fishData.getTankSize());
-        ps.setString(9, fishData.getStocking());
-        ps.setString(10, fishData.getDiet());
+    private void fillPreparedStatementForEmail(PreparedStatement ps, EmailBean emailBean) throws SQLException {
+        ps.setString(1, emailBean.email.from().toString());
+        ps.setString(2, emailBean.email.subject());
+        ps.setTimestamp(3, new Timestamp(emailBean.email.sentDate().getTime()));
+        //ps.setClob(4, setPSCLOB(emailBean.email));
+        //ps.setClob(5, setPSCLOB(emailBean.email));
     }
 
     /**
@@ -227,13 +149,9 @@ public class EmailDAOImpl implements EmailDAO {
 
         int result;
 
-        String deleteQuery = "DELETE FROM FISH WHERE ID = ?";
+        String deleteQuery = "DELETE FROM email WHERE ID = ?";
 
-        // Connection is only open for the operation and then immediately closed
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-                // You must use PreparedStatements to guard against SQL
-                // Injection
-                PreparedStatement ps = connection.prepareStatement(deleteQuery);) {
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(deleteQuery);) {
             ps.setInt(1, id);
             result = ps.executeUpdate();
         }
@@ -246,34 +164,25 @@ public class EmailDAOImpl implements EmailDAO {
      * updates are tied to specific fields and so only those fields need appear
      * in the SQL statement.
      *
-     * @param fishData An object with an existing ID and new data in the fields
+     * @param emailBean An object with an existing ID and new data in the fields
      * @return The number of records updated, should be 0 or 1
      * @throws SQLException
      *
      */
     @Override
-    public int update(MailConfigBean fishData) throws SQLException {
+    public int update(EmailBean emailBean) throws SQLException {
 
         int result;
 
-        String updateQuery = "UPDATE FISH SET COMMONNAME=?, LATIN=?, PH=?, KH=?, TEMP=?, FISHSIZE=?, SPECIESORIGIN=?, TANKSIZE=?, STOCKING=?, DIET=? WHERE ID = ?";
+        String updateQuery = "UPDATE email SET fromEmail=?, subject=?, sendDate=?, textMessage=?, htmlMessage=? WHERE id = ?";
 
-        // Connection is only open for the operation and then immediately closed
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-                // You must use a prepared statement to handle the conversion
-                // of special characters in the SQL statement and guard against
-                // SQL Injection
-                PreparedStatement ps = connection.prepareStatement(updateQuery);) {
-            ps.setString(1, fishData.getCommonName());
-            ps.setString(2, fishData.getLatin());
-            ps.setString(3, fishData.getPh());
-            ps.setString(4, fishData.getKh());
-            ps.setString(5, fishData.getTemp());
-            ps.setString(6, fishData.getFishSize());
-            ps.setString(7, fishData.getSpeciesOrigin());
-            ps.setString(8, fishData.getTankSize());
-            ps.setString(9, fishData.getStocking());
-            ps.setString(10, fishData.getDiet());
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(updateQuery);) {
+
+            ps.setString(1, emailBean.email.from().toString());
+            ps.setString(2, emailBean.email.subject());
+            ps.setTimestamp(3, new Timestamp(emailBean.email.sentDate().getTime()));
+            //ps.setClob(4, setPSCLOB(emailBean.email));
+            //ps.setClob(5, setPSCLOB(emailBean.email));
 
             result = ps.executeUpdate();
         }

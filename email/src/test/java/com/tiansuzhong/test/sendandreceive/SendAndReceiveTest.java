@@ -16,7 +16,6 @@ import static org.junit.Assert.assertFalse;
 import java.util.ArrayList;
 import java.util.List;
 import javax.activation.DataSource;
-import javax.mail.AuthenticationFailedException;
 import javax.mail.Flags;
 
 import jodd.mail.Email;

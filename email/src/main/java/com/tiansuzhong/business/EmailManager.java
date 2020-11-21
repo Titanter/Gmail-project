@@ -1,11 +1,9 @@
 package com.tiansuzhong.business;
 
-import com.tiansuzhong.properties.MailConfigBean;
 import com.tiansuzhong.persistence.EmailDAO;
 import com.tiansuzhong.persistence.EmailDAOImpl;
 
 import java.sql.SQLException;
-import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -14,6 +12,7 @@ import org.slf4j.LoggerFactory;
  * @author Tian-Su Zhong
  */
 public class EmailManager {
+
     private final static Logger LOG = LoggerFactory.getLogger(EmailManager.class);
 
     private final EmailDAO emailDAO;
@@ -32,6 +31,7 @@ public class EmailManager {
      *
      * @return String containing all the emails
      */
+    /*
     public String retrieveEmail() {
 
         StringBuilder sb = new StringBuilder();
@@ -48,4 +48,5 @@ public class EmailManager {
         }
         return sb.toString();
     }
+     */
 }
