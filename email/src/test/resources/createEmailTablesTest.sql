@@ -104,7 +104,7 @@ INSERT INTO addresses (address) values
 ("tiansutest1@gmail.com"), ("tiansutest2@gmail.com"), ("tiansutest3@gmail.com"), ("tiansutest4@gmail.com");
 
 INSERT INTO attachments (attachFile, isEmbedded) values
-("", "FreeFall.jpg"), ("cid:", "WindsorKen180.jpg");
+("", "FreeFall.jpg"), ("WindsorKen180.jpg", "WindsorKen180.jpg");
 
 INSERT INTO emailToAddress (emailId, recipientId) values
 (1, 2, TRUE, FALSE, FALSE), (2, 2, TRUE, FALSE, FALSE), (3, 2, TRUE, FALSE, FALSE), 

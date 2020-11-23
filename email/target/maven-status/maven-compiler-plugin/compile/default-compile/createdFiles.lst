@@ -1,2 +1,6 @@
-com\tiansuzhong\business\SendAndReceive.class
+com\tiansuzhong\business\EmailManager.class
+com\tiansuzhong\persistence\EmailDAO.class
 com\tiansuzhong\properties\MailConfigBean.class
+com\tiansuzhong\persistence\EmailDAOImpl.class
+com\tiansuzhong\business\SendAndReceive.class
+com\tiansuzhong\properties\EmailBean.class

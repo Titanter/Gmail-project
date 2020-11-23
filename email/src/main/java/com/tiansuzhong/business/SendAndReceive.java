@@ -155,7 +155,7 @@ public class SendAndReceive {
             }
 
         } else {
-            LOG.info("Unable to send sendingEmail because either send or recieve addresses are invalid");
+            LOG.info("Unable to send sendingEmail because either send or receive addresses are invalid");
         }
 
         return sendingEmail;
@@ -189,6 +189,8 @@ public class SendAndReceive {
 
             session.close();
 
+        }catch(MailException e){
+            LOG.error("Unable to send sendingEmail because either send or receive addresses are invalid");
         }
         
         return allReceivedEmails;

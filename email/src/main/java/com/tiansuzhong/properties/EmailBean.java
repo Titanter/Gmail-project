@@ -1,6 +1,7 @@
 package com.tiansuzhong.properties;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import jodd.mail.Email;
 
 /**
@@ -10,7 +11,7 @@ import jodd.mail.Email;
 public class EmailBean {
 
     private int id;
-    private int folderId;
+    private ArrayList<String> folders;
     private LocalDateTime receivedDate;
     public Email email;
 
@@ -20,7 +21,7 @@ public class EmailBean {
     public EmailBean() {
 
         this.id = -1;
-        this.folderId = -1;
+        this.folders = new ArrayList<>();
         this.receivedDate = LocalDateTime.now();
         this.email = new Email();
 
@@ -34,10 +35,10 @@ public class EmailBean {
      * @param receivedDate
      * @param email
      */
-    public EmailBean(int id, int folderId, LocalDateTime receivedDate, Email email) {
+    public EmailBean(int id, ArrayList<String> folders, LocalDateTime receivedDate, Email email) {
 
         this.id = id;
-        this.folderId = folderId;
+        this.folders = folders;
         this.receivedDate = receivedDate;
         this.email = email;
 
@@ -63,16 +64,16 @@ public class EmailBean {
      *
      * @return the folder id
      */
-    public final int getFolderId() {
-        return folderId;
+    public final ArrayList<String> getFolders() {
+        return folders;
     }
 
     /**
      *
      * @param folderId
      */
-    public final void setFolderId(final int folderId) {
-        this.folderId = folderId;
+    public final void setFolders(final ArrayList<String> folders) {
+        this.folders = folders;
     }
 
     /**

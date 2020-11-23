@@ -21,6 +21,7 @@ import javax.mail.Flags;
 import jodd.mail.Email;
 import jodd.mail.EmailAttachment;
 import jodd.mail.EmailFilter;
+import jodd.mail.EmailMessage;
 import jodd.mail.ImapServer;
 import jodd.mail.MailServer;
 import jodd.mail.ReceiveMailSession;
@@ -61,8 +62,8 @@ public class SendAndReceiveTest {
         this.receiveMailConfigBean = new MailConfigBean("Tian2", "tiansutest2@gmail.com", "Kirbylol7", "imap.gmail.com", "smtp.gmail.com", "993", "465", "", "", "", "", "");
     }
 
-    @Test
     //@Ignore
+    @Test
     public void testSendAndReceiveEmail() throws Exception {
 
         this.subject = "test 1 subject";
@@ -109,8 +110,8 @@ public class SendAndReceiveTest {
         assertTrue("To/From addresses, subject and/or messages are not the same", test);
     }
 
-    @Test
     //@Ignore
+    @Test
     public void testSendToMultipleAddresses() throws Exception {
 
         this.emailsToSend.add("tiansutest3@gmail.com");
@@ -160,8 +161,8 @@ public class SendAndReceiveTest {
         assertTrue("To addresses are not the same", test);
     }
 
-    @Test
     //@Ignore
+    @Test
     public void testSendToCC() throws Exception {
 
         this.emailCC.add("tiansutest3@gmail.com");
@@ -217,8 +218,8 @@ public class SendAndReceiveTest {
     }
 
     //Fix: ?
-    @Test
     //@Ignore
+    @Test
     public void testSendToBCC() throws Exception {
 
         this.emailBCC.add("tiansutest3@gmail.com");
@@ -290,8 +291,8 @@ public class SendAndReceiveTest {
         assertTrue("BCC addresses did not receive email", test);
     }
 
-    @Test
     //@Ignore
+    @Test
     public void testSendWithHTML() throws Exception {
 
         this.subject = "test 5 subject";
@@ -346,8 +347,8 @@ public class SendAndReceiveTest {
         assertTrue("HTML messages are not the same", test);
     }
 
-    @Test
     //@Ignore
+    @Test
     public void testSendWithAttach() throws Exception {
 
         this.subject = "test 6 subject";
@@ -371,7 +372,7 @@ public class SendAndReceiveTest {
         String receivedAttach;
 
         List<EmailAttachment<? extends DataSource>> sentAttaches = sent.attachments();
-        List<EmailAttachment<? extends DataSource>> receivedAttaches = received.attachments();;
+        List<EmailAttachment<? extends DataSource>> receivedAttaches = received.attachments();
 
         String sentFrom = sent.from().toString();
         String receivedFrom = received.from().toString();
@@ -403,8 +404,8 @@ public class SendAndReceiveTest {
         assertTrue("Attachments are not the same", test);
     }
 
-    @Test
     //@Ignore
+    @Test
     public void testSendWithEmbed() throws Exception {
 
         this.subject = "test 7 subject";
@@ -428,7 +429,7 @@ public class SendAndReceiveTest {
         EmailAttachment<? extends DataSource> receivedEmbed;
 
         List<EmailAttachment<? extends DataSource>> sentEmbeds = sent.attachments();
-        List<EmailAttachment<? extends DataSource>> receivedEmbeds = received.attachments();;
+        List<EmailAttachment<? extends DataSource>> receivedEmbeds = received.attachments();
 
         String sentFrom = sent.from().toString();
         String receivedFrom = received.from().toString();
@@ -460,8 +461,8 @@ public class SendAndReceiveTest {
         assertTrue("Attachments are not the same", test);
     }
 
-    @Test
     //@Ignore
+    @Test
     public void testSend5Emails() throws Exception {
 
         SendAndReceive test8;
@@ -533,8 +534,8 @@ public class SendAndReceiveTest {
         assertTrue("Email(s) are not the same", test);
     }
 
-    @Test
     //@Ignore
+    @Test
     public void testSendWithWrongReceive() throws NullPointerException {
 
         this.subject = "test 9 subject";
@@ -590,8 +591,8 @@ public class SendAndReceiveTest {
         assertFalse("Authentication succeeded somehow?", test);
     }
 
-    @Test
     //@Ignore
+    @Test
     public void testSendWithBadBean() throws NullPointerException {
 
         this.subject = "test 10 subject";
