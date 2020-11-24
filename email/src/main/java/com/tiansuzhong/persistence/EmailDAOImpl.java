@@ -6,7 +6,6 @@ import java.io.StringReader;
 
 import java.sql.*;
 import java.util.*;
-import javax.sql.rowset.serial.SerialBlob;
 import jodd.mail.EmailAddress;
 import jodd.mail.EmailAttachment;
 import jodd.mail.EmailMessage;
@@ -23,7 +22,7 @@ public class EmailDAOImpl implements EmailDAO {
 
     // This information should be coming from a Properties file
     private final static String URL = "jdbc:mysql://localhost:3306/emaildbtest?characterEncoding=UTF-8&autoReconnect=true&zeroDateTimeBehavior=CONVERT_TO_NULL&useSSL=false&allowPublicKeyRetrieval=true&useTimezone=true&serverTimezone=UTC";
-    private final static String USER = "root";
+    private final static String USER = "tiansu";
     private final static String PASSWORD = "dawson";
 
     /**
@@ -36,13 +35,15 @@ public class EmailDAOImpl implements EmailDAO {
     @Override
     public ArrayList<EmailBean> find(String toFind) throws SQLException {
 
+        LOG.info("find() start");
+
         ArrayList<EmailBean> results = new ArrayList<>();
 
         String selectQuery = "SELECT E.id, E.fromEmail, E.subject, E.sendDate, E.textMessage, E.htmlMessage "
                 + "FROM email E "
-                + "JOIN emailToAddress USING (emailId) "
-                + "JOIN addresses AD USING (recipientId) "
-                + "WHERE E.subject = ? OR WHERE AD.address = ?";
+                + "JOIN emailToAddress ON E.id = emailId "
+                + "JOIN addresses AD ON recipientId = AD.id "
+                + "WHERE E.subject = ? OR AD.address = ?";
 
         try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement pStatement = connection.prepareStatement(selectQuery);) {
 
@@ -52,11 +53,11 @@ public class EmailDAOImpl implements EmailDAO {
             try ( ResultSet resultSet = pStatement.executeQuery()) {
                 while (resultSet.next()) {
                     results.add(createEmailData(resultSet));
-                    LOG.info("Found " + toFind + "?: " + (createEmailData(resultSet) != null));
                 }
             }
         }
 
+        LOG.info("find() end. Results: " + results.size());
         return results;
     }
 
@@ -69,6 +70,9 @@ public class EmailDAOImpl implements EmailDAO {
      * @throws SQLException
      */
     private EmailBean createEmailData(ResultSet resultSet) throws SQLException {
+
+        LOG.info("createEmailData() start");
+
         EmailBean emailBean = new EmailBean();
 
         emailBean.setId(resultSet.getInt("E.id"));
@@ -83,18 +87,22 @@ public class EmailDAOImpl implements EmailDAO {
         emailBean = setEmailRecipients(emailBean);
         emailBean = setEmailAttach(emailBean);
 
+        LOG.info("createEmailData() end");
+
         return emailBean;
     }
 
     private EmailBean setEmailFolders(EmailBean emailBean) throws SQLException {
 
+        LOG.info("setEmailFolders() start");
+
         int emailId = emailBean.getId();
         ArrayList<String> folders = new ArrayList<>();
 
         String selectQuery = "SELECT F.folder "
-                + "FROM folder F "
-                + "JOIN emailToFolders USING (folderId) "
-                + "JOIN email E USING (emailId) "
+                + "FROM folders F "
+                + "JOIN emailToFolders ON F.id = folderId "
+                + "JOIN email E ON emailId = E.id "
                 + "WHERE E.id = ?";
 
         try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement pStatement = connection.prepareStatement(selectQuery);) {
@@ -111,10 +119,15 @@ public class EmailDAOImpl implements EmailDAO {
 
         emailBean.setFolders(folders);
 
+        LOG.info("setEmailFolders() end");
+
         return emailBean;
     }
 
     private EmailBean setEmailRecipients(EmailBean emailBean) throws SQLException {
+
+        LOG.info("setEmailRecipients() start");
+
         int emailId = emailBean.getId();
         ArrayList<String> to = new ArrayList<>();
         ArrayList<String> cc = new ArrayList<>();
@@ -122,9 +135,9 @@ public class EmailDAOImpl implements EmailDAO {
         String address = "";
 
         String selectQuery = "SELECT A.address, ETAD.isTo, ETAD.isCC, ETAD.isBCC "
-                + "FROM adresses A "
-                + "JOIN emailToAddress ETAD USING (recipientId) "
-                + "JOIN email E USING (emailId) "
+                + "FROM addresses A "
+                + "JOIN emailToAddress ETAD ON A.id = recipientId "
+                + "JOIN email E ON emailId = E.id "
                 + "WHERE E.id = ?";
 
         try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement pStatement = connection.prepareStatement(selectQuery);) {
@@ -155,16 +168,21 @@ public class EmailDAOImpl implements EmailDAO {
         emailBean.email.cc(ccArray);
         emailBean.email.bcc(bccArray);
 
+        LOG.info("setEmailRecipients() end");
+
         return emailBean;
     }
 
     private EmailBean setEmailAttach(EmailBean emailBean) throws SQLException {
+
+        LOG.info("setEmailAttach() start");
+
         int emailId = emailBean.getId();
 
         String selectQuery = "SELECT A.CID, A.fileName, A.attachFile "
                 + "FROM attachments A "
-                + "JOIN emailToAttachments USING (attachId) "
-                + "JOIN email E USING (emailId) "
+                + "JOIN emailToAttachments ON A.id = attachId "
+                + "JOIN email E ON emailId = E.id "
                 + "WHERE E.id = ?";
 
         try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement pStatement = connection.prepareStatement(selectQuery);) {
@@ -176,22 +194,31 @@ public class EmailDAOImpl implements EmailDAO {
                     String name = resultSet.getString("A.fileName");
                     String cid = resultSet.getString("A.CID");
                     byte[] blob = resultSet.getBytes("A.attachFile");
-
+                    
                     if (cid.equals(name)) {
+                        emailBean.email.embeddedAttachment(EmailAttachment.with().content(new File(name)));
+                        /*
                         emailBean.email.embeddedAttachment(EmailAttachment.with().contentId(cid));
                         emailBean.email.embeddedAttachment(EmailAttachment.with().name(name));
-                        emailBean.email.embeddedAttachment(EmailAttachment.with().content(blob));
+                        if(blob != null){
+                            emailBean.email.embeddedAttachment(EmailAttachment.with().content(blob));
+                        }
+                        */
                     } else {
+                        emailBean.email.attachment(EmailAttachment.with().content(name));
+                        /*
                         emailBean.email.attachment(EmailAttachment.with().contentId(cid));
                         emailBean.email.attachment(EmailAttachment.with().name(name));
-                        emailBean.email.attachment(EmailAttachment.with().content(blob));
+                        if(blob != null){
+                            emailBean.email.attachment(EmailAttachment.with().content(blob));
+                        }
+                        */
                     }
-
-                    //do something with the blob?
-                    //LOG.info("Found " + toFind + "?: " + (createEmailData(resultSet) != null));
                 }
             }
         }
+
+        LOG.info("setEmailAttach() end");
 
         return emailBean;
     }
@@ -207,6 +234,8 @@ public class EmailDAOImpl implements EmailDAO {
      */
     @Override
     public int create(EmailBean emailBean) throws SQLException {
+
+        LOG.info("create() start");
 
         int result;
 
@@ -247,19 +276,22 @@ public class EmailDAOImpl implements EmailDAO {
                     recordNum = rs.getInt(1);
                 }
                 emailBean.setId(recordNum);
-                LOG.debug("New record ID is " + recordNum);
             }
         }
-        LOG.info("# of records created : " + result);
 
         result += insertAddresses(emailBean, recordNum);
         result += insertAttach(emailBean, recordNum);
         result += insertNewETF(emailBean, recordNum);
 
+        LOG.info("create() end");
+
         return result;
     }
 
     private int insertAddresses(EmailBean emailBean, int recordNum) throws SQLException {
+
+        LOG.info("insertAddresses() start");
+
         int result = 0;
 
         EmailAddress[] to = emailBean.email.to();
@@ -296,12 +328,14 @@ public class EmailDAOImpl implements EmailDAO {
             result += insertNewETAD(recordNum, addressId, false, false, true);
         }
 
-        LOG.info("# of records created : " + result);
+        LOG.info("insertAddresses() end");
 
         return result;
     }
 
     private int findAddressId(String toFind) throws SQLException {
+
+        LOG.info("findAddressId() start");
 
         int result = -1;
 
@@ -318,10 +352,15 @@ public class EmailDAOImpl implements EmailDAO {
             }
         }
 
+        LOG.info("findAddressId() end");
+
         return result;
     }
 
     private int insertNewAddress(String address) throws SQLException {
+
+        LOG.info("insertNewAddress() start");
+
         int result;
 
         String createQuery = "INSERT INTO addresses (address) VALUES (?)";
@@ -333,10 +372,15 @@ public class EmailDAOImpl implements EmailDAO {
             result = ps.executeUpdate();
         }
 
+        LOG.info("insertNewAddress() end");
+
         return result;
     }
 
     private int insertNewETAD(int recordNum, int addressId, boolean isTo, boolean isCC, boolean isBCC) throws SQLException {
+
+        LOG.info("insertNewETAD() start");
+
         int result;
 
         String createQuery = "INSERT INTO emailToAddress (emailId, recipientId, isTo, isCC, isBCC) VALUES (?,?,?,?,?)";
@@ -352,10 +396,15 @@ public class EmailDAOImpl implements EmailDAO {
             result = ps.executeUpdate();
         }
 
+        LOG.info("insertNewETAD() end");
+
         return result;
     }
 
     private int insertAttach(EmailBean emailBean, int recordNum) throws SQLException {
+
+        LOG.info("insertAttach() start");
+
         int result = 0;
 
         for (EmailAttachment attachment : emailBean.email.attachments()) {
@@ -367,12 +416,14 @@ public class EmailDAOImpl implements EmailDAO {
             result += insertNewETAT(recordNum, attachId);
         }
 
-        LOG.info("# of records created : " + result);
+        LOG.info("insertAttach() end");
 
         return result;
     }
 
     private int findAttachId(EmailAttachment attachment) throws SQLException {
+
+        LOG.info("findAttachId() start");
 
         int result = -1;
 
@@ -391,10 +442,15 @@ public class EmailDAOImpl implements EmailDAO {
             }
         }
 
+        LOG.info("findAttachId() end");
+
         return result;
     }
 
     private int insertNewAttach(EmailAttachment attachment) throws SQLException {
+
+        LOG.info("insertNewAttach() start");
+
         int result;
 
         String filename = attachment.getName();
@@ -417,10 +473,15 @@ public class EmailDAOImpl implements EmailDAO {
             result = ps.executeUpdate();
         }
 
+        LOG.info("insertNewAttach() end");
+
         return result;
     }
 
     private int insertNewETAT(int recordNum, int attachId) throws SQLException {
+
+        LOG.info("insertNewETAT() start");
+
         int result;
 
         String createQuery = "INSERT INTO emailToAttachments (emailId, attachId) VALUES (?,?)";
@@ -433,10 +494,15 @@ public class EmailDAOImpl implements EmailDAO {
             result = ps.executeUpdate();
         }
 
+        LOG.info("insertNewETAT() end");
+
         return result;
     }
 
     private int insertNewETF(EmailBean emailBean, int recordNum) throws SQLException {
+
+        LOG.info("insertNewETF() start");
+
         int result = 0;
 
         String createQuery = "INSERT INTO emailToFolders (emailId, folderId) VALUES (?,?)";
@@ -453,12 +519,14 @@ public class EmailDAOImpl implements EmailDAO {
             }
         }
 
-        LOG.info("# of records created : " + result);
+        LOG.info("insertNewETF() end");
 
         return result;
     }
 
     private int findFolderId(String folder) throws SQLException {
+
+        LOG.info("findFolderId() start");
 
         int result = -1;
 
@@ -474,6 +542,8 @@ public class EmailDAOImpl implements EmailDAO {
                 }
             }
         }
+
+        LOG.info("findFolderId() end");
 
         return result;
     }
@@ -493,15 +563,54 @@ public class EmailDAOImpl implements EmailDAO {
     @Override
     public int delete(int id) throws SQLException {
 
-        int result;
+        LOG.info("delete() start");
 
-        String deleteQuery = "DELETE FROM email WHERE ID = ?";
+        int result = 0;
 
-        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(deleteQuery);) {
-            ps.setInt(1, id);
-            result = ps.executeUpdate();
+        //String deleteFK = "SET FOREIGN_KEY_CHECKS = 0";
+        //String createFK = "SET FOREIGN_KEY_CHECKS = 1";
+        
+        String deleteEmailQuery = "DELETE FROM email WHERE id = ?";
+        String deleteETADQuery = "DELETE FROM emailToAddress WHERE emailId = ?";
+        String deleteETATQuery = "DELETE FROM emailToAttachments WHERE emailId = ?";
+        String deleteETFQuery = "DELETE FROM emailToFolders WHERE emailId = ?";
+        
+        /*
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(deleteFK);) {
+            LOG.info("execute?");
+            ps.execute();
         }
-        LOG.info("# of records deleted : " + result);
+        */
+
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(deleteEmailQuery);) {
+            ps.setInt(1, id);
+            result += ps.executeUpdate();
+        }
+        
+        
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(deleteETADQuery);) {
+            ps.setInt(1, id);
+            result += ps.executeUpdate();
+        }
+
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(deleteETATQuery);) {
+            ps.setInt(1, id);
+            result += ps.executeUpdate();
+        }
+
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(deleteETFQuery);) {
+            ps.setInt(1, id);
+            result += ps.executeUpdate();
+        }
+        
+        /*
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(createFK);) {
+            ps.execute();
+        }
+        */
+
+        LOG.info("delete() end");
+
         return result;
     }
 
@@ -518,21 +627,215 @@ public class EmailDAOImpl implements EmailDAO {
     @Override
     public int update(EmailBean emailBean) throws SQLException {
 
+        LOG.info("update() start");
+
         int result;
 
-        String updateQuery = "UPDATE email SET fromEmail=?, subject=?, sendDate=?, textMessage=?, htmlMessage=? WHERE id = ?";
+        int recordNum = -1;
 
-        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(updateQuery);) {
+        String updateEmailQuery = "UPDATE email SET fromEmail=?, subject=?, sendDate=?, textMessage=?, htmlMessage=? WHERE id = ?";
+
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(updateEmailQuery, Statement.RETURN_GENERATED_KEYS);) {
 
             ps.setString(1, emailBean.email.from().toString());
-            ps.setString(2, emailBean.email.subject());
-            ps.setTimestamp(3, new Timestamp(emailBean.email.sentDate().getTime()));
-            //ps.setClob(4, setPSCLOB(emailBean.email));
-            //ps.setClob(5, setPSCLOB(emailBean.email));
+            ps.setNull(2, Types.VARCHAR);
+            ps.setNull(3, Types.DATE);
+            ps.setNull(4, Types.CLOB);
+            ps.setNull(5, Types.CLOB);
+            ps.setInt(6, emailBean.getId());
+
+            if (!(emailBean.email.subject().isEmpty())) {
+                ps.setString(2, emailBean.email.subject());
+            }
+
+            if (!(emailBean.email.sentDate() == null)) {
+                ps.setTimestamp(3, new Timestamp(emailBean.email.sentDate().getTime()));
+            }
+
+            for (EmailMessage message : emailBean.email.messages()) {
+                String type = message.getMimeType();
+
+                if (type.equals("text/plain")) {
+                    ps.setClob(4, new StringReader(message.getContent()));
+                } else if (type.equals("text/html")) {
+                    ps.setClob(5, new StringReader(message.getContent()));
+                }
+            }
 
             result = ps.executeUpdate();
+
+            try ( ResultSet rs = ps.getGeneratedKeys();) {
+                if (rs.next()) {
+                    recordNum = rs.getInt(1);
+                }
+                emailBean.setId(recordNum);
+            }
         }
-        LOG.info("# of records updated : " + result);
+
+        result += updateAddresses(emailBean, recordNum);
+        result += updateAttach(emailBean, recordNum);
+        result += updateETF(emailBean, recordNum);
+
+        LOG.info("update() end");
+
+        return result;
+    }
+
+    private int updateAddresses(EmailBean emailBean, int recordNum) throws SQLException {
+
+        LOG.info("updateAddresses() start");
+
+        int result = 0;
+        
+        String deleteETADQuery = "DELETE FROM emailToAddress WHERE emailId = ?";
+        
+        EmailAddress[] to = emailBean.email.to();
+        EmailAddress[] cc = emailBean.email.cc();
+        EmailAddress[] bcc = emailBean.email.bcc();
+        
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(deleteETADQuery);) {
+            ps.setInt(1, recordNum);
+            LOG.info("delete?");
+            result += ps.executeUpdate();
+        }
+
+        for (EmailAddress tempAddress : to) {
+            String trueAddress = tempAddress.getEmail();
+            int addressId = findAddressId(trueAddress);
+            if (addressId == -1) {
+                result += insertNewAddress(trueAddress);
+                addressId = findAddressId(trueAddress);
+            }
+            result += updateNewETAD(recordNum, addressId, true, false, false);
+        }
+
+        for (EmailAddress tempAddress : cc) {
+            String trueAddress = tempAddress.getEmail();
+            int addressId = findAddressId(trueAddress);
+            if (addressId == -1) {
+                result += insertNewAddress(trueAddress);
+                addressId = findAddressId(trueAddress);
+            }
+            result += updateNewETAD(recordNum, addressId, false, true, false);
+        }
+
+        for (EmailAddress tempAddress : bcc) {
+            String trueAddress = tempAddress.getEmail();
+            int addressId = findAddressId(trueAddress);
+            if (addressId == -1) {
+                result += insertNewAddress(trueAddress);
+                addressId = findAddressId(trueAddress);
+            }
+            result += updateNewETAD(recordNum, addressId, false, false, true);
+        }
+
+        LOG.info("updateAddresses() end");
+
+        return result;
+    }
+
+    //work on this
+    private int updateNewETAD(int recordNum, int addressId, boolean isTo, boolean isCC, boolean isBCC) throws SQLException {
+
+        LOG.info("updateNewETAD() start");
+
+        int result = 0;
+
+        String createQuery = "INSERT INTO emailToAddress (emailId, recipientId, isTo, isCC, isBCC) VALUES (?,?,?,?,?)";
+
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(createQuery, Statement.RETURN_GENERATED_KEYS);) {
+
+            ps.setInt(1, recordNum);
+            ps.setInt(2, addressId);
+            ps.setBoolean(3, isTo);
+            ps.setBoolean(4, isCC);
+            ps.setBoolean(5, isBCC);
+
+            LOG.info("insert?");
+            result += ps.executeUpdate();
+        }
+
+        LOG.info("updateNewETAD() end");
+
+        return result;
+    }
+
+    private int updateAttach(EmailBean emailBean, int recordNum) throws SQLException {
+
+        LOG.info("updateAttach() start");
+
+        int result = 0;
+        
+        String deleteETATQuery = "DELETE FROM emailToAttachments WHERE emailId = ?";
+
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(deleteETATQuery);) {
+            ps.setInt(1, recordNum);
+            result += ps.executeUpdate();
+        }
+        
+        for (EmailAttachment attachment : emailBean.email.attachments()) {
+            int attachId = findAttachId(attachment);
+            if (attachId == -1) {
+                result += insertNewAttach(attachment);
+                attachId = findAttachId(attachment);
+            }
+            result += updateNewETAT(recordNum, attachId);
+        }
+
+        LOG.info("updateAttach() end");
+
+        return result;
+    }
+
+    private int updateNewETAT(int recordNum, int attachId) throws SQLException {
+
+        LOG.info("updateNewETAT() start");
+
+        int result = 0;
+
+        String createQuery = "INSERT INTO emailToAttachments (emailId, attachId) VALUES (?,?)";
+
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(createQuery, Statement.RETURN_GENERATED_KEYS);) {
+
+            ps.setInt(1, recordNum);
+            ps.setInt(2, attachId);
+
+            result += ps.executeUpdate();
+        }
+
+        LOG.info("updateNewETAT() end");
+
+        return result;
+    }
+
+    private int updateETF(EmailBean emailBean, int recordNum) throws SQLException {
+
+        LOG.info("updateETF() start");
+
+        int result = 0;
+        
+        String deleteETFQuery = "DELETE FROM emailToFolders WHERE emailId = ?";
+        String createQuery = "INSERT INTO emailToFolders (emailId, folderId) VALUES (?,?)";
+
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(deleteETFQuery);) {
+            ps.setInt(1, recordNum);
+            result += ps.executeUpdate();
+        }
+
+        for (String folder : emailBean.getFolders()) {
+            int folderId = findFolderId(folder);
+
+            try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(createQuery, Statement.RETURN_GENERATED_KEYS);) {
+
+                ps.setInt(1, recordNum);
+                ps.setInt(2, folderId);
+
+                result = ps.executeUpdate();
+            }
+        }
+
+        LOG.info("updateETF() end");
+
         return result;
     }
 }
