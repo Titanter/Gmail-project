@@ -35,7 +35,7 @@ public class EmailDAOImpl implements EmailDAO {
     @Override
     public ArrayList<EmailBean> find(String toFind) throws SQLException {
 
-        LOG.info("find() start");
+        //LOG.info("find() start");
 
         ArrayList<EmailBean> results = new ArrayList<>();
 
@@ -57,7 +57,7 @@ public class EmailDAOImpl implements EmailDAO {
             }
         }
 
-        LOG.info("find() end. Results: " + results.size());
+        //LOG.info("find() end. Results: " + results.size());
         return results;
     }
 
@@ -71,7 +71,7 @@ public class EmailDAOImpl implements EmailDAO {
      */
     private EmailBean createEmailData(ResultSet resultSet) throws SQLException {
 
-        LOG.info("createEmailData() start");
+        //LOG.info("createEmailData() start");
 
         EmailBean emailBean = new EmailBean();
 
@@ -87,14 +87,14 @@ public class EmailDAOImpl implements EmailDAO {
         emailBean = setEmailRecipients(emailBean);
         emailBean = setEmailAttach(emailBean);
 
-        LOG.info("createEmailData() end");
+        //LOG.info("createEmailData() end");
 
         return emailBean;
     }
 
     private EmailBean setEmailFolders(EmailBean emailBean) throws SQLException {
 
-        LOG.info("setEmailFolders() start");
+        //LOG.info("setEmailFolders() start");
 
         int emailId = emailBean.getId();
         ArrayList<String> folders = new ArrayList<>();
@@ -112,21 +112,20 @@ public class EmailDAOImpl implements EmailDAO {
             try ( ResultSet resultSet = pStatement.executeQuery()) {
                 while (resultSet.next()) {
                     folders.add(resultSet.getString("F.folder"));
-                    //LOG.info("Found " + toFind + "?: " + (createEmailData(resultSet) != null));
                 }
             }
         }
 
         emailBean.setFolders(folders);
 
-        LOG.info("setEmailFolders() end");
+        //LOG.info("setEmailFolders() end");
 
         return emailBean;
     }
 
     private EmailBean setEmailRecipients(EmailBean emailBean) throws SQLException {
 
-        LOG.info("setEmailRecipients() start");
+        //LOG.info("setEmailRecipients() start");
 
         int emailId = emailBean.getId();
         ArrayList<String> to = new ArrayList<>();
@@ -155,7 +154,6 @@ public class EmailDAOImpl implements EmailDAO {
                     } else if (resultSet.getBoolean("ETAD.isBCC")) {
                         bcc.add(address);
                     }
-                    //LOG.info("Found " + toFind + "?: " + (createEmailData(resultSet) != null));
                 }
             }
         }
@@ -168,14 +166,14 @@ public class EmailDAOImpl implements EmailDAO {
         emailBean.email.cc(ccArray);
         emailBean.email.bcc(bccArray);
 
-        LOG.info("setEmailRecipients() end");
+        //LOG.info("setEmailRecipients() end");
 
         return emailBean;
     }
 
     private EmailBean setEmailAttach(EmailBean emailBean) throws SQLException {
 
-        LOG.info("setEmailAttach() start");
+        //LOG.info("setEmailAttach() start");
 
         int emailId = emailBean.getId();
 
@@ -218,7 +216,7 @@ public class EmailDAOImpl implements EmailDAO {
             }
         }
 
-        LOG.info("setEmailAttach() end");
+        //LOG.info("setEmailAttach() end");
 
         return emailBean;
     }
@@ -235,7 +233,7 @@ public class EmailDAOImpl implements EmailDAO {
     @Override
     public int create(EmailBean emailBean) throws SQLException {
 
-        LOG.info("create() start");
+        //LOG.info("create() start");
 
         int result;
 
@@ -283,14 +281,14 @@ public class EmailDAOImpl implements EmailDAO {
         result += insertAttach(emailBean, recordNum);
         result += insertNewETF(emailBean, recordNum);
 
-        LOG.info("create() end");
+        //LOG.info("create() end");
 
         return result;
     }
 
     private int insertAddresses(EmailBean emailBean, int recordNum) throws SQLException {
 
-        LOG.info("insertAddresses() start");
+        //LOG.info("insertAddresses() start");
 
         int result = 0;
 
@@ -328,14 +326,14 @@ public class EmailDAOImpl implements EmailDAO {
             result += insertNewETAD(recordNum, addressId, false, false, true);
         }
 
-        LOG.info("insertAddresses() end");
+        //LOG.info("insertAddresses() end");
 
         return result;
     }
 
     private int findAddressId(String toFind) throws SQLException {
 
-        LOG.info("findAddressId() start");
+        //LOG.info("findAddressId() start");
 
         int result = -1;
 
@@ -352,14 +350,14 @@ public class EmailDAOImpl implements EmailDAO {
             }
         }
 
-        LOG.info("findAddressId() end");
+        //LOG.info("findAddressId() end");
 
         return result;
     }
 
     private int insertNewAddress(String address) throws SQLException {
 
-        LOG.info("insertNewAddress() start");
+        //LOG.info("insertNewAddress() start");
 
         int result;
 
@@ -372,14 +370,14 @@ public class EmailDAOImpl implements EmailDAO {
             result = ps.executeUpdate();
         }
 
-        LOG.info("insertNewAddress() end");
+        //LOG.info("insertNewAddress() end");
 
         return result;
     }
 
     private int insertNewETAD(int recordNum, int addressId, boolean isTo, boolean isCC, boolean isBCC) throws SQLException {
 
-        LOG.info("insertNewETAD() start");
+        //LOG.info("insertNewETAD() start");
 
         int result;
 
@@ -396,14 +394,14 @@ public class EmailDAOImpl implements EmailDAO {
             result = ps.executeUpdate();
         }
 
-        LOG.info("insertNewETAD() end");
+        //LOG.info("insertNewETAD() end");
 
         return result;
     }
 
     private int insertAttach(EmailBean emailBean, int recordNum) throws SQLException {
 
-        LOG.info("insertAttach() start");
+        //LOG.info("insertAttach() start");
 
         int result = 0;
 
@@ -416,14 +414,14 @@ public class EmailDAOImpl implements EmailDAO {
             result += insertNewETAT(recordNum, attachId);
         }
 
-        LOG.info("insertAttach() end");
+        //LOG.info("insertAttach() end");
 
         return result;
     }
 
     private int findAttachId(EmailAttachment attachment) throws SQLException {
 
-        LOG.info("findAttachId() start");
+        //LOG.info("findAttachId() start");
 
         int result = -1;
 
@@ -442,14 +440,14 @@ public class EmailDAOImpl implements EmailDAO {
             }
         }
 
-        LOG.info("findAttachId() end");
+        //LOG.info("findAttachId() end");
 
         return result;
     }
 
     private int insertNewAttach(EmailAttachment attachment) throws SQLException {
 
-        LOG.info("insertNewAttach() start");
+        //LOG.info("insertNewAttach() start");
 
         int result;
 
@@ -473,14 +471,14 @@ public class EmailDAOImpl implements EmailDAO {
             result = ps.executeUpdate();
         }
 
-        LOG.info("insertNewAttach() end");
+        //LOG.info("insertNewAttach() end");
 
         return result;
     }
 
     private int insertNewETAT(int recordNum, int attachId) throws SQLException {
 
-        LOG.info("insertNewETAT() start");
+        //LOG.info("insertNewETAT() start");
 
         int result;
 
@@ -494,14 +492,14 @@ public class EmailDAOImpl implements EmailDAO {
             result = ps.executeUpdate();
         }
 
-        LOG.info("insertNewETAT() end");
+        //LOG.info("insertNewETAT() end");
 
         return result;
     }
 
     private int insertNewETF(EmailBean emailBean, int recordNum) throws SQLException {
 
-        LOG.info("insertNewETF() start");
+        //LOG.info("insertNewETF() start");
 
         int result = 0;
 
@@ -519,14 +517,14 @@ public class EmailDAOImpl implements EmailDAO {
             }
         }
 
-        LOG.info("insertNewETF() end");
+        //LOG.info("insertNewETF() end");
 
         return result;
     }
 
     private int findFolderId(String folder) throws SQLException {
 
-        LOG.info("findFolderId() start");
+        //LOG.info("findFolderId() start");
 
         int result = -1;
 
@@ -543,7 +541,7 @@ public class EmailDAOImpl implements EmailDAO {
             }
         }
 
-        LOG.info("findFolderId() end");
+        //LOG.info("findFolderId() end");
 
         return result;
     }
@@ -563,7 +561,7 @@ public class EmailDAOImpl implements EmailDAO {
     @Override
     public int delete(int id) throws SQLException {
 
-        LOG.info("delete() start");
+        //LOG.info("delete() start");
 
         int result = 0;
 
@@ -577,7 +575,6 @@ public class EmailDAOImpl implements EmailDAO {
         
         /*
         try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(deleteFK);) {
-            LOG.info("execute?");
             ps.execute();
         }
         */
@@ -609,7 +606,7 @@ public class EmailDAOImpl implements EmailDAO {
         }
         */
 
-        LOG.info("delete() end");
+        //LOG.info("delete() end");
 
         return result;
     }
@@ -627,15 +624,15 @@ public class EmailDAOImpl implements EmailDAO {
     @Override
     public int update(EmailBean emailBean) throws SQLException {
 
-        LOG.info("update() start");
+        //LOG.info("update() start");
 
         int result;
 
-        int recordNum = -1;
+        int recordNum = emailBean.getId();
 
         String updateEmailQuery = "UPDATE email SET fromEmail=?, subject=?, sendDate=?, textMessage=?, htmlMessage=? WHERE id = ?";
 
-        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(updateEmailQuery, Statement.RETURN_GENERATED_KEYS);) {
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(updateEmailQuery);) {
 
             ps.setString(1, emailBean.email.from().toString());
             ps.setNull(2, Types.VARCHAR);
@@ -663,27 +660,20 @@ public class EmailDAOImpl implements EmailDAO {
             }
 
             result = ps.executeUpdate();
-
-            try ( ResultSet rs = ps.getGeneratedKeys();) {
-                if (rs.next()) {
-                    recordNum = rs.getInt(1);
-                }
-                emailBean.setId(recordNum);
-            }
         }
 
         result += updateAddresses(emailBean, recordNum);
         result += updateAttach(emailBean, recordNum);
         result += updateETF(emailBean, recordNum);
 
-        LOG.info("update() end");
+        //LOG.info("update() end");
 
         return result;
     }
 
     private int updateAddresses(EmailBean emailBean, int recordNum) throws SQLException {
 
-        LOG.info("updateAddresses() start");
+        //LOG.info("updateAddresses() start");
 
         int result = 0;
         
@@ -695,7 +685,6 @@ public class EmailDAOImpl implements EmailDAO {
         
         try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement ps = connection.prepareStatement(deleteETADQuery);) {
             ps.setInt(1, recordNum);
-            LOG.info("delete?");
             result += ps.executeUpdate();
         }
 
@@ -729,15 +718,14 @@ public class EmailDAOImpl implements EmailDAO {
             result += updateNewETAD(recordNum, addressId, false, false, true);
         }
 
-        LOG.info("updateAddresses() end");
+        //LOG.info("updateAddresses() end");
 
         return result;
     }
 
-    //work on this
     private int updateNewETAD(int recordNum, int addressId, boolean isTo, boolean isCC, boolean isBCC) throws SQLException {
 
-        LOG.info("updateNewETAD() start");
+        //LOG.info("updateNewETAD() start");
 
         int result = 0;
 
@@ -750,19 +738,18 @@ public class EmailDAOImpl implements EmailDAO {
             ps.setBoolean(3, isTo);
             ps.setBoolean(4, isCC);
             ps.setBoolean(5, isBCC);
-
-            LOG.info("insert?");
+            
             result += ps.executeUpdate();
         }
 
-        LOG.info("updateNewETAD() end");
+        //LOG.info("updateNewETAD() end");
 
         return result;
     }
 
     private int updateAttach(EmailBean emailBean, int recordNum) throws SQLException {
 
-        LOG.info("updateAttach() start");
+        //LOG.info("updateAttach() start");
 
         int result = 0;
         
@@ -782,14 +769,14 @@ public class EmailDAOImpl implements EmailDAO {
             result += updateNewETAT(recordNum, attachId);
         }
 
-        LOG.info("updateAttach() end");
+        //LOG.info("updateAttach() end");
 
         return result;
     }
 
     private int updateNewETAT(int recordNum, int attachId) throws SQLException {
 
-        LOG.info("updateNewETAT() start");
+        //LOG.info("updateNewETAT() start");
 
         int result = 0;
 
@@ -803,14 +790,14 @@ public class EmailDAOImpl implements EmailDAO {
             result += ps.executeUpdate();
         }
 
-        LOG.info("updateNewETAT() end");
+        //LOG.info("updateNewETAT() end");
 
         return result;
     }
 
     private int updateETF(EmailBean emailBean, int recordNum) throws SQLException {
 
-        LOG.info("updateETF() start");
+        //LOG.info("updateETF() start");
 
         int result = 0;
         
@@ -834,7 +821,7 @@ public class EmailDAOImpl implements EmailDAO {
             }
         }
 
-        LOG.info("updateETF() end");
+        //LOG.info("updateETF() end");
 
         return result;
     }

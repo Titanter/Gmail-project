@@ -62,7 +62,7 @@ public class SendAndReceiveTest {
         this.receiveMailConfigBean = new MailConfigBean("Tian2", "tiansutest2@gmail.com", "Kirbylol7", "imap.gmail.com", "smtp.gmail.com", "993", "465", "", "", "", "", "");
     }
 
-    @Ignore
+    //@Ignore
     @Test
     public void testSendAndReceiveEmail() throws Exception {
 
@@ -110,7 +110,7 @@ public class SendAndReceiveTest {
         assertTrue("To/From addresses, subject and/or messages are not the same", test);
     }
 
-    @Ignore
+    //@Ignore
     @Test
     public void testSendToMultipleAddresses() throws Exception {
 
@@ -161,7 +161,7 @@ public class SendAndReceiveTest {
         assertTrue("To addresses are not the same", test);
     }
 
-    @Ignore
+    //@Ignore
     @Test
     public void testSendToCC() throws Exception {
 
@@ -218,7 +218,7 @@ public class SendAndReceiveTest {
     }
 
     //Fix: ?
-    @Ignore
+    //@Ignore
     @Test
     public void testSendToBCC() throws Exception {
 
@@ -291,7 +291,7 @@ public class SendAndReceiveTest {
         assertTrue("BCC addresses did not receive email", test);
     }
 
-    @Ignore
+    //@Ignore
     @Test
     public void testSendWithHTML() throws Exception {
 
@@ -347,7 +347,7 @@ public class SendAndReceiveTest {
         assertTrue("HTML messages are not the same", test);
     }
 
-    @Ignore
+    //@Ignore
     @Test
     public void testSendWithAttach() throws Exception {
 
@@ -408,7 +408,7 @@ public class SendAndReceiveTest {
         assertTrue("Attachments are not the same", test);
     }
 
-    @Ignore
+    //@Ignore
     @Test
     public void testSendWithEmbed() throws Exception {
 
@@ -465,7 +465,7 @@ public class SendAndReceiveTest {
         assertTrue("Attachments are not the same", test);
     }
 
-    @Ignore
+    //@Ignore
     @Test
     public void testSend5Emails() throws Exception {
 
@@ -538,7 +538,7 @@ public class SendAndReceiveTest {
         assertTrue("Email(s) are not the same", test);
     }
 
-    @Ignore
+    //@Ignore
     @Test
     public void testSendWithWrongReceive() throws NullPointerException {
 
@@ -595,7 +595,7 @@ public class SendAndReceiveTest {
         assertFalse("Authentication succeeded somehow?", test);
     }
 
-    @Ignore
+    //@Ignore
     @Test
     public void testSendWithBadBean() throws NullPointerException {
 

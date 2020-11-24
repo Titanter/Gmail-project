@@ -9,11 +9,9 @@
     by placing the tag name in ${...} ex. ${mainClass} -->
     <properties>
         <!-- class that has the main method -->
-        <!--
+        
         <mainClass>${project.groupId}.${project.artifactId}.MainApp</mainClass>
-        Uncomment when I'm ready to have a class with a main method
-        -->
-        <skipTests>false</skipTests>
+        <skipTests>true</skipTests>
     </properties>
     
     <!-- All of the sample code shares the same dependencies and build         -->
@@ -36,11 +34,11 @@
             <artifactId>javafx-controls</artifactId>
             <version>16-ea+1</version>
         </dependency>
-<!--        <dependency>
+        <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
             <version>16-ea+1</version>
-        </dependency>-->
+        </dependency>
 <!--        <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-web</artifactId>

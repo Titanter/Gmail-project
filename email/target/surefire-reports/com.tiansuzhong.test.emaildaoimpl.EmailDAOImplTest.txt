@@ -1,8 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.tiansuzhong.test.emaildaoimpl.EmailDAOImplTest
 -------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 57.675 s <<< FAILURE! - in com.tiansuzhong.test.emaildaoimpl.EmailDAOImplTest
-testUpdate  Time elapsed: 29.41 s  <<< ERROR!
-java.sql.SQLIntegrityConstraintViolationException: Cannot add or update a child row: a foreign key constraint fails (`emaildbtest`.`emailtoaddress`, CONSTRAINT `fkETADEmailId` FOREIGN KEY (`emailId`) REFERENCES `email` (`id`) ON DELETE CASCADE)
-	at com.tiansuzhong.test.emaildaoimpl.EmailDAOImplTest.testUpdate(EmailDAOImplTest.java:130)
-
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 256.214 s - in com.tiansuzhong.test.emaildaoimpl.EmailDAOImplTest

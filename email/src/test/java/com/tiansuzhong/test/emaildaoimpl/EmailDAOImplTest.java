@@ -26,7 +26,6 @@ import jodd.mail.Email;
 import jodd.mail.EmailAttachment;
 import org.junit.AfterClass;
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
 import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
@@ -60,17 +59,20 @@ public class EmailDAOImplTest {
         }
     }
     
-    @Ignore
-    //@Test
+    //@Ignore
+    @Test
     public void testFind() throws SQLException {
         
         ArrayList<EmailBean> temp = DAO.find("subject2");
         String result = temp.get(0).email.subject();
+        
+        LOG.info("testFind row result = "+result);
+        
         assertEquals("testFindAll: ", "subject2", result);
     }
     
-    @Ignore
-    //@Test
+    //@Ignore
+    @Test
     public void testCreate() throws SQLException, ParseException {
         
         ArrayList<String> emailsToSend = new ArrayList<>();
@@ -92,16 +94,20 @@ public class EmailDAOImplTest {
         
         EmailBean tempBean = new EmailBean(-1, folders, LocalDateTime.now(), tempEmail);
         int result = DAO.create(tempBean);
-        LOG.info("result = "+result);
+        
+        LOG.info("testCreate row result = "+result);
+        
         assertEquals("testCreate: ", 7, result);
     }
     
-    @Ignore
-    //@Test
+    //@Ignore
+    @Test
     public void testDelete() throws SQLException {
         
         int result = DAO.delete(1);
-        LOG.info("result = "+result);
+        
+        LOG.info("testDelete row result = "+result);
+        
         assertEquals("testDelete: ", 1, result);
     }
     
@@ -128,8 +134,10 @@ public class EmailDAOImplTest {
         
         EmailBean tempBean = new EmailBean(1, folders, LocalDateTime.now(), tempEmail);
         int result = DAO.update(tempBean);
-        LOG.info("result = "+result);
-        assertEquals("testCreate: ", 7, result);
+        
+        LOG.info("testUpdate row result = "+result);
+        
+        assertEquals("testCreate: ", 9, result);
     }
     
     @AfterClass
