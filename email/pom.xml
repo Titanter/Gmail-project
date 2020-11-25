@@ -12,7 +12,7 @@
         
         <mainClass>${project.groupId}.${project.artifactId}.MainApp</mainClass>
         
-        <skipTests>true</skipTests>
+        <skipTests>false</skipTests>
     </properties>
     
     <!-- All of the sample code shares the same dependencies and build         -->
