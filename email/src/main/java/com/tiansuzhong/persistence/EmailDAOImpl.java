@@ -1,11 +1,15 @@
 package com.tiansuzhong.persistence;
 
 import com.tiansuzhong.properties.EmailBean;
+import com.tiansuzhong.properties.EmailTableFXBean;
+import com.tiansuzhong.properties.FolderTreeFXBean;
 import java.io.File;
 import java.io.StringReader;
 
 import java.sql.*;
 import java.util.*;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import jodd.mail.EmailAddress;
 import jodd.mail.EmailAttachment;
 import jodd.mail.EmailMessage;
@@ -219,6 +223,56 @@ public class EmailDAOImpl implements EmailDAO {
         //LOG.info("setEmailAttach() end");
 
         return emailBean;
+    }
+    
+    @Override
+    public ObservableList<EmailTableFXBean> findAllEmails() throws SQLException{
+        ObservableList<EmailTableFXBean> results = FXCollections.observableArrayList();
+
+        String selectQuery = "SELECT id, fromEmail, subject, sendDate FROM email";
+
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement pStatement = connection.prepareStatement(selectQuery);) {
+            try ( ResultSet resultSet = pStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    EmailTableFXBean temp = new EmailTableFXBean();
+                    temp.setId(resultSet.getInt("id"));
+                    temp.setFrom(resultSet.getString("fromEmail"));
+                    temp.setSubject(resultSet.getString("subject"));
+                    temp.setSendDate((resultSet.getTimestamp("sendDate")).toString());
+                    results.add(temp);
+                }
+            }
+        }
+        
+        for(EmailTableFXBean bean : results){
+            bean.setEmailList(results);
+        }
+        
+        return results;
+    }
+    
+    @Override
+    public ObservableList<FolderTreeFXBean> findAllFolders() throws SQLException{
+        ObservableList<FolderTreeFXBean> results = FXCollections.observableArrayList();
+
+        String selectQuery = "SELECT * FROM folders";
+
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement pStatement = connection.prepareStatement(selectQuery);) {
+            try ( ResultSet resultSet = pStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    FolderTreeFXBean temp = new FolderTreeFXBean();
+                    temp.setId(resultSet.getInt("id"));
+                    temp.setFolderName(resultSet.getString("folder"));
+                    results.add(temp);
+                }
+            }
+        }
+        
+        for(FolderTreeFXBean bean : results){
+            bean.setFolderList(results);
+        }
+        
+        return results;
     }
 
     /**

@@ -1,6 +1,15 @@
 C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\properties\EmailBean.java
+C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\properties\EmailTableFXBean.java
 C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\persistence\EmailDAO.java
+C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\properties\EmailFormFXBean.java
+C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\properties\FolderTreeFXBean.java
+C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\views\TableController.java
+C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\properties\HTMLTextFXBean.java
+C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\views\HTMLController.java
+C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\main\MainApp.java
 C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\persistence\EmailDAOImpl.java
-C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\business\EmailManager.java
 C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\business\SendAndReceive.java
 C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\properties\MailConfigBean.java
+C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\views\RootController.java
+C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\views\TreeController.java
+C:\Users\Tian-Su Zhong\STUFF\DAWSON (Year 4, Sem. 1)\517 (Soft. Dev. Proj.)\Project\gmail-project\email\src\main\java\com\tiansuzhong\main\MainAppFX.java

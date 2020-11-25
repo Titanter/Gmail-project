@@ -11,6 +11,7 @@
         <!-- class that has the main method -->
         
         <mainClass>${project.groupId}.${project.artifactId}.MainApp</mainClass>
+        
         <skipTests>true</skipTests>
     </properties>
     
@@ -39,11 +40,11 @@
             <artifactId>javafx-fxml</artifactId>
             <version>16-ea+1</version>
         </dependency>
-<!--        <dependency>
+        <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-web</artifactId>
             <version>16-ea+1</version>
-        </dependency>-->
+        </dependency>
 <!--        <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-media</artifactId>

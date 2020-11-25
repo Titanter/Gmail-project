@@ -1,10 +1,12 @@
 package com.tiansuzhong.persistence;
 
 import com.tiansuzhong.properties.EmailBean;
-import com.tiansuzhong.properties.MailConfigBean;
+import com.tiansuzhong.properties.EmailTableFXBean;
+import com.tiansuzhong.properties.FolderTreeFXBean;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import javafx.collections.ObservableList;
 
 /**
  *
@@ -17,6 +19,10 @@ public interface EmailDAO {
 
     // Read
     public ArrayList<EmailBean> find(String toFind) throws SQLException;
+    
+    public ObservableList<EmailTableFXBean> findAllEmails() throws SQLException;
+    
+    public ObservableList<FolderTreeFXBean> findAllFolders() throws SQLException;
 
     // Update
     public int update(EmailBean emailBean) throws SQLException;

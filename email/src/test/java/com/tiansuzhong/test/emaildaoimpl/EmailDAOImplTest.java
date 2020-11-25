@@ -8,6 +8,8 @@ package com.tiansuzhong.test.emaildaoimpl;
 import com.tiansuzhong.persistence.EmailDAO;
 import com.tiansuzhong.persistence.EmailDAOImpl;
 import com.tiansuzhong.properties.EmailBean;
+import com.tiansuzhong.properties.EmailTableFXBean;
+import com.tiansuzhong.properties.FolderTreeFXBean;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
@@ -22,6 +24,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Scanner;
+import javafx.collections.ObservableList;
 import jodd.mail.Email;
 import jodd.mail.EmailAttachment;
 import org.junit.AfterClass;
@@ -68,7 +71,31 @@ public class EmailDAOImplTest {
         
         LOG.info("testFind row result = "+result);
         
-        assertEquals("testFindAll: ", "subject2", result);
+        assertEquals("testFind: ", "subject2", result);
+    }
+    
+    //@Ignore
+    @Test
+    public void testFindAllEmails() throws SQLException {
+        
+        ObservableList<EmailTableFXBean> temp = DAO.findAllEmails();
+        String result = temp.get(0).getSubject();
+        
+        LOG.info("testFindAllEmails row result = "+result);
+        
+        assertEquals("testFindAllEmails: ", "subject1", result);
+    }
+    
+    //@Ignore
+    @Test
+    public void testFindAllFolders() throws SQLException {
+        
+        ObservableList<FolderTreeFXBean> temp = DAO.findAllFolders();
+        String result = temp.get(0).getFolderName();
+        
+        LOG.info("testFindAllFolders row result = "+result);
+        
+        assertEquals("testFindAllFolders: ", "Inbox", result);
     }
     
     //@Ignore
