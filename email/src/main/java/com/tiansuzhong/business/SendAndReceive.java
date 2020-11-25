@@ -1,4 +1,5 @@
 package com.tiansuzhong.business;
+
 import com.tiansuzhong.properties.MailConfigBean;
 
 import org.slf4j.Logger;
@@ -15,6 +16,7 @@ import jodd.mail.EmailAttachment;
 import jodd.mail.EmailFilter;
 //import jodd.mail.EmailMessage;
 import jodd.mail.ImapServer;
+import jodd.mail.MailException;
 import jodd.mail.MailServer;
 import jodd.mail.RFC2822AddressParser;
 import jodd.mail.ReceiveMailSession;
@@ -24,13 +26,13 @@ import jodd.mail.SmtpServer;
 
 /**
  * Sends and receives email(s).
- * 
+ *
  * @author Tian-Su Zhong
  */
 public class SendAndReceive {
 
     private final static Logger LOG = LoggerFactory.getLogger(SendAndReceive.class);
-    
+
     private final ArrayList<String> emailsToSend;
     private final ArrayList<String> emailCC;
     private final ArrayList<String> emailBCC;
@@ -41,21 +43,19 @@ public class SendAndReceive {
     private final ArrayList<String> embedAttach;
     private final MailConfigBean sendMailConfigBean;
     private final MailConfigBean receiveMailConfigBean;
-    
+
     private final String smtpServerName;
     private final String emailSend;
     private final String emailSendPwd;
-    
+
     private final String imapServerName;
     private final String emailReceived;
     private final String emailReceivedPwd;
-    
+
     private final String[] emailCCArray;
     private final String[] emailBCCArray;
-    
+
     /*
-    
-    
     
     public SendAndReceive(){
         
@@ -81,12 +81,12 @@ public class SendAndReceive {
         this.emailReceived = this.receiveMailConfigBean.getAddress();
         this.emailReceivedPwd = this.receiveMailConfigBean.getPassword();
     }
-    */
+     */
     
     /**
-     * 
+     *
      * Non-default constructor
-     * 
+     *
      * @param emailToSend
      * @param emailCC
      * @param txtMessage
@@ -97,9 +97,9 @@ public class SendAndReceive {
      * @param regAttach
      * @param embedAttach
      * @param receiveMailConfigBean
-    */
-    public SendAndReceive(ArrayList<String> emailToSend, ArrayList<String> emailCC, ArrayList<String> emailBCC, String subject, String txtMessage, String htmlMessage, ArrayList<String> regAttach, ArrayList<String> embedAttach, MailConfigBean sendMailConfigBean, MailConfigBean receiveMailConfigBean){
-        
+     */
+    public SendAndReceive(ArrayList<String> emailToSend, ArrayList<String> emailCC, ArrayList<String> emailBCC, String subject, String txtMessage, String htmlMessage, ArrayList<String> regAttach, ArrayList<String> embedAttach, MailConfigBean sendMailConfigBean, MailConfigBean receiveMailConfigBean) {
+
         this.emailsToSend = emailToSend;
         this.emailCC = emailCC;
         this.emailBCC = emailBCC;
@@ -110,62 +110,62 @@ public class SendAndReceive {
         this.embedAttach = embedAttach;
         this.sendMailConfigBean = sendMailConfigBean;
         this.receiveMailConfigBean = receiveMailConfigBean;
-        
+
         this.smtpServerName = this.sendMailConfigBean.getSmtpUrl();
         this.emailSend = this.sendMailConfigBean.getAddress();
         this.emailSendPwd = this.sendMailConfigBean.getPassword();
-        
+
         this.imapServerName = this.receiveMailConfigBean.getImapUrl();
         this.emailReceived = this.receiveMailConfigBean.getAddress();
         this.emailReceivedPwd = this.receiveMailConfigBean.getPassword();
-        
+
         this.emailCCArray = this.emailCC.toArray(new String[0]);
         this.emailBCCArray = this.emailBCC.toArray(new String[0]);
-        
+
     }
-    
+
     /**
      * Send method. Opens SMTP server then creates and sends an email.
-     * 
-     * @return sendingEmail
-     * @throws java.lang.Exception
+     *
+     * @return the generated email to be sent 
+     * @throws java.lang.MailException
      */
-    public final Email sendEmail() throws Exception {
-        
+    public final Email sendEmail() throws MailException {
+
         Email sendingEmail = new Email();
 
         if (checkEmail(emailSend) && checkEmail(emailReceived)) {
-            
+
             SmtpServer smtpServer = MailServer.create()
                     .ssl(true)
                     .host(smtpServerName)
                     .auth(emailSend, emailSendPwd)
                     //.debugMode(true)
                     .buildSmtpMailServer();
-            
-            LOG.info("SMTP Session Open");
-            
-            sendingEmail = createEmail();
-            LOG.info("Email created");
 
-            try (SendMailSession session = smtpServer.createSession()){
-                
+            //LOG.info("SMTP Session Open");
+            sendingEmail = createEmail();
+            //LOG.info("Email created");
+
+            try ( SendMailSession session = smtpServer.createSession()) {
+
                 session.open();
                 session.sendMail(sendingEmail);
-                LOG.info("Email sent");
+                //LOG.info("Email sent");
             }
-            
+
         } else {
-            LOG.info("Unable to send sendingEmail because either send or recieve addresses are invalid");
+            LOG.info("Unable to send sendingEmail because either send or receive addresses are invalid");
         }
-        
+
         return sendingEmail;
     }
 
     /**
-     * Receive method. Opens IMAP server to receive any incoming emails from sender.
-     * 
-     * @return allReceivedEmails
+     * Receive method. Opens IMAP server to receive any incoming emails from
+     * sender.
+     *
+     * @return a list of received emails
      */
     public final ArrayList<ReceivedEmail> receiveEmail() {
 
@@ -177,8 +177,8 @@ public class SendAndReceive {
                 .auth(emailReceived, emailReceivedPwd)
                 .buildImapMailServer();
 
-        try (ReceiveMailSession session = imapServer.createSession()){
-            
+        try ( ReceiveMailSession session = imapServer.createSession()) {
+
             session.open();
             ReceivedEmail[] receivedEmails = session.receiveEmailAndMarkSeen(EmailFilter.filter().flag(Flags.Flag.SEEN, false));
 
@@ -187,110 +187,112 @@ public class SendAndReceive {
                 allReceivedEmails.addAll(Arrays.asList(receivedEmails));
             }
 
-        } catch (Exception ex) {
-            LOG.debug("Failure in receive session", ex);
+            session.close();
+
+        }catch(MailException e){
+            LOG.error("Unable to send sendingEmail because either send or receive addresses are invalid");
         }
+        
         return allReceivedEmails;
     }
-    
-    
-    
+
     /**
-     * Creates an email. Can add to the To, CC and BCC fields, subject, text and HTML messages and attachments.
-     * 
-     * @return createdEmail
+     * Creates an email. Can add to the To, CC and BCC fields, subject, text and
+     * HTML messages and attachments.
+     *
+     * @return the generated email
      */
-    private Email createEmail(){
-        
+    private Email createEmail() {
+
         Email createdEmail = Email.create()
-                    .from(emailSend)
-                    .to(emailReceived);
-        LOG.info("Basic email created");
-        
-        if (!(emailsToSend.isEmpty()) && checkEmails(emailsToSend)){
+                .from(emailSend)
+                .to(emailReceived);
+        //LOG.info("Basic email created");
+
+        if (!(emailsToSend.isEmpty()) && checkEmails(emailsToSend)) {
             ArrayList<String> temp = new ArrayList<>();
             temp.add(emailReceived);
             temp.addAll(1, emailsToSend);
             temp.trimToSize();
             String[] emailsReceivedArray = temp.toArray(new String[temp.size()]);
             createdEmail.to(emailsReceivedArray);
-            LOG.info("emailsToSend added");
+            //LOG.info("emailsToSend added");
         }
         //LOG.info("1");
-        
-        if (!(emailCC.isEmpty()) && checkEmails(emailCC)){
+
+        if (!(emailCC.isEmpty()) && checkEmails(emailCC)) {
             createdEmail.cc(emailCCArray);
-            LOG.info("emailCC added");
+            //LOG.info("emailCC added");
         }
         //LOG.info("2");
-        
-        if (!(emailBCC.isEmpty()) && checkEmails(emailBCC)){
+
+        if (!(emailBCC.isEmpty()) && checkEmails(emailBCC)) {
             createdEmail.bcc(emailBCCArray);
-            LOG.info("emailBCC added");
+            //LOG.info("emailBCC added");
         }
         //LOG.info("3");
-        
-        if (!(subject.isEmpty())){
+
+        if (!(subject.isEmpty())) {
             createdEmail.subject(subject);
-            LOG.info("subject added");
+            //LOG.info("subject added");
         }
         //LOG.info("4");
-        
-        if (!(txtMessage.isEmpty())){
+
+        if (!(txtMessage.isEmpty())) {
             createdEmail.textMessage(txtMessage);
-            LOG.info("txtMessage added");
+            //LOG.info("txtMessage added");
         }
         //LOG.info("5");
-        
-        if (!(htmlMessage.isEmpty())){
+
+        if (!(htmlMessage.isEmpty())) {
             createdEmail.htmlMessage(htmlMessage);
-            LOG.info("htmlMessage added");
+            //LOG.info("htmlMessage added");
         }
         //LOG.info("6");
-        
-        if (!(embedAttach.isEmpty()) ){
-            
+
+        if (!(embedAttach.isEmpty())) {
+
             this.embedAttach.forEach(entry -> {
-            createdEmail.embeddedAttachment(EmailAttachment.with().content(new File(entry)));
-        });
-            LOG.info("embedAttach added");
-            
+                createdEmail.embeddedAttachment(EmailAttachment.with().content(new File(entry)));
+            });
+            //LOG.info("embedAttach added");
+
         }
         //LOG.info("7");
-        
-        if (!(regAttach.isEmpty()) ){
-            
+
+        if (!(regAttach.isEmpty())) {
+
             this.regAttach.forEach(entry -> {
-            createdEmail.attachment(EmailAttachment.with().content(entry));
-        });
-            LOG.info("regAttach added");
-            
+                createdEmail.attachment(EmailAttachment.with().content(entry));
+            });
+            //LOG.info("regAttach added");
+
         }
         //LOG.info("8");
-        
-        return createdEmail; 
+
+        return createdEmail;
     }
 
     /**
      * Verifies the condition of a single email.
-     * 
-     * @return boolean
+     *
+     * @return a Boolean representing whether or not a single email is valid
      */
     private boolean checkEmail(String address) {
         return RFC2822AddressParser.STRICT.parseToEmailAddress(address) != null;
     }
-    
+
     /**
      * Verifies the condition of a multiple emails.
-     * 
-     * @return  valid
+     *
+     * @return a Boolean representing whether or not all emails are valid
      */
     private boolean checkEmails(ArrayList<String> addresses) {
-        
+
         boolean valid = true;
-        
-        for (String address : addresses){
-            if(valid == false || RFC2822AddressParser.STRICT.parseToEmailAddress(address) == null){
+
+        for (String address : addresses) {
+            if (valid == false || RFC2822AddressParser.STRICT.parseToEmailAddress(address) == null) {
                 valid = false;
             }
         }

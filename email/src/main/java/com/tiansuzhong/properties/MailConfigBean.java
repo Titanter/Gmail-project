@@ -18,8 +18,8 @@ public class MailConfigBean {
     /**
      * Default Constructor
      */
-    public MailConfigBean(){
-        
+    public MailConfigBean() {
+
         this.username = "";
         this.address = "";
         this.password = "";
@@ -32,12 +32,12 @@ public class MailConfigBean {
         this.mysqlPort = "";
         this.mysqlUsername = "";
         this.mysqlPassword = "";
-        
+
     }
 
     /**
      * Non-default constructor
-     * 
+     *
      * @param username
      * @param address
      * @param password
@@ -51,8 +51,8 @@ public class MailConfigBean {
      * @param mysqlPort
      * @param mysqlPassword
      */
-    public MailConfigBean(String username, String address, String password, String imapUrl, String smtpUrl, String imapPort, String smtpPort, String mysqlUrl, String mysqlDatabase, String mysqlPort, String mysqlUsername, String mysqlPassword){
-        
+    public MailConfigBean(String username, String address, String password, String imapUrl, String smtpUrl, String imapPort, String smtpPort, String mysqlUrl, String mysqlDatabase, String mysqlPort, String mysqlUsername, String mysqlPassword) {
+
         this.username = username;
         this.address = address;
         this.password = password;
@@ -65,11 +65,11 @@ public class MailConfigBean {
         this.mysqlPort = mysqlPort;
         this.mysqlUsername = mysqlUsername;
         this.mysqlPassword = mysqlPassword;
-        
+
     }
 
     /**
-     * 
+     *
      * @return the username
      */
     public final String getUsername() {
@@ -77,15 +77,15 @@ public class MailConfigBean {
     }
 
     /**
-     * 
+     *
      * @param username
      */
     public final void setUsername(final String username) {
         this.username = username;
     }
-    
+
     /**
-     * 
+     *
      * @return the address
      */
     public final String getAddress() {
@@ -93,15 +93,15 @@ public class MailConfigBean {
     }
 
     /**
-     * 
+     *
      * @param address
      */
     public final void setAddress(final String address) {
         this.address = address;
     }
-    
+
     /**
-     * 
+     *
      * @return the password
      */
     public final String getPassword() {
@@ -109,15 +109,15 @@ public class MailConfigBean {
     }
 
     /**
-     * 
+     *
      * @param password
      */
     public final void setPassword(final String password) {
         this.password = password;
     }
-    
+
     /**
-     * 
+     *
      * @return the imapUrl
      */
     public final String getImapUrl() {
@@ -125,15 +125,15 @@ public class MailConfigBean {
     }
 
     /**
-     * 
+     *
      * @param imapUrl
      */
     public final void setImapUrl(final String imapUrl) {
         this.imapUrl = imapUrl;
     }
-    
+
     /**
-     * 
+     *
      * @return the smtpUrl
      */
     public final String getSmtpUrl() {
@@ -141,23 +141,23 @@ public class MailConfigBean {
     }
 
     /**
-     * 
+     *
      * @param smtpUrl
      */
     public final void setSmtpUrl(final String smtpUrl) {
         this.smtpUrl = smtpUrl;
     }
-    
+
     /**
-     * 
+     *
      * @return the mysqlUrl
      */
     public final String getMysqlUrl() {
         return mysqlUrl;
     }
-    
+
     /**
-     * 
+     *
      * @param mysqlUrl
      */
     public final void setMysqlUrl(final String mysqlUrl) {
@@ -165,7 +165,7 @@ public class MailConfigBean {
     }
 
     /**
-     * 
+     *
      * @return the mysqlDatabase
      */
     public final String getMysqlDatabase() {
@@ -173,15 +173,15 @@ public class MailConfigBean {
     }
 
     /**
-     * 
+     *
      * @param mysqlDatabase
      */
     public final void setMysqlDatabase(final String mysqlDatabase) {
         this.mysqlDatabase = mysqlDatabase;
     }
-    
+
     /**
-     * 
+     *
      * @return the mysqlUsername
      */
     public final String getMysqlUsername() {
@@ -189,15 +189,15 @@ public class MailConfigBean {
     }
 
     /**
-     * 
+     *
      * @param mysqlUsername
      */
     public final void setMysqlUsername(final String mysqlUsername) {
         this.mysqlUsername = mysqlUsername;
     }
-    
+
     /**
-     * 
+     *
      * @return the mysqlPassword
      */
     public final String getMysqlPassword() {
@@ -205,12 +205,11 @@ public class MailConfigBean {
     }
 
     /**
-     * 
+     *
      * @param mysqlPassword
      */
     public final void setMysqlPassword(final String mysqlPassword) {
         this.mysqlPassword = mysqlPassword;
     }
-    
+
 }
-    

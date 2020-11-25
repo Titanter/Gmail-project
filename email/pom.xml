@@ -9,10 +9,9 @@
     by placing the tag name in ${...} ex. ${mainClass} -->
     <properties>
         <!-- class that has the main method -->
-        <!--
+        
         <mainClass>${project.groupId}.${project.artifactId}.MainApp</mainClass>
-        Uncomment when I'm ready to have a class with a main method
-        -->
+        
         <skipTests>false</skipTests>
     </properties>
     
@@ -36,16 +35,16 @@
             <artifactId>javafx-controls</artifactId>
             <version>16-ea+1</version>
         </dependency>
-<!--        <dependency>
+        <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
             <version>16-ea+1</version>
-        </dependency>-->
-<!--        <dependency>
+        </dependency>
+        <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-web</artifactId>
             <version>16-ea+1</version>
-        </dependency>-->
+        </dependency>
 <!--        <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-media</artifactId>
@@ -78,12 +77,12 @@
             <classifier>mac</classifier>
         </dependency>        -->
 		
-        <!-- MySQL dependency (optional) ususally declared in local pom -->
-<!--        <dependency>
+        <!-- MySQL dependency (optional) usu=['ally declared in local pom -->
+        <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
             <version>8.0.21</version>
-        </dependency>-->
+        </dependency>
         
         <!-- Jodd Mail Dependency -->
         <dependency>

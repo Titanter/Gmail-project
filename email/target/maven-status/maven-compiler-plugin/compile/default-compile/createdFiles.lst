@@ -1,2 +1,16 @@
+com\tiansuzhong\main\MainApp.class
 com\tiansuzhong\business\SendAndReceive.class
+com\tiansuzhong\views\TreeController.class
+com\tiansuzhong\properties\EmailTableFXBean.class
 com\tiansuzhong\properties\MailConfigBean.class
+com\tiansuzhong\properties\EmailFormFXBean.class
+com\tiansuzhong\persistence\EmailDAOImpl.class
+com\tiansuzhong\properties\HTMLTextFXBean.class
+com\tiansuzhong\persistence\EmailDAO.class
+com\tiansuzhong\main\MainAppFX.class
+com\tiansuzhong\properties\EmailBean.class
+com\tiansuzhong\views\HTMLController.class
+com\tiansuzhong\views\RootController.class
+com\tiansuzhong\properties\FolderTreeFXBean.class
+com\tiansuzhong\views\TableController.class
+com\tiansuzhong\views\TreeController$1.class
