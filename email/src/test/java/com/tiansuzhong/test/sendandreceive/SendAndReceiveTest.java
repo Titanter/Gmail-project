@@ -1,7 +1,7 @@
 package com.tiansuzhong.test.sendandreceive;
 
-import com.tiansuzhong.business.SendAndReceive;
-import com.tiansuzhong.properties.MailConfigBean;
+import com.tiansuzhong.theRoot.business.SendAndReceive;
+import com.tiansuzhong.theRoot.properties.MailConfigBean;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -35,6 +35,7 @@ import jodd.mail.ReceivedEmail;
  */
 public class SendAndReceiveTest {
 
+    
     private final Logger log = LoggerFactory.getLogger(SendAndReceiveTest.class);
 
     private ArrayList<String> emailsToSend;

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.web.HTMLEditor?>
+
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tiansuzhong.newEmail.view.NewEmailController">
+   <children>
+      <BorderPane layoutY="5.0" prefHeight="500.0" prefWidth="600.0">
+         <center>
+            <BorderPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+               <top>
+                  <ToolBar prefHeight="29.0" prefWidth="600.0">
+                     <items>
+                        <Button mnemonicParsing="false" onAction="#onClickSaveDraft" text="%NESaveDraft" />
+                        <Button mnemonicParsing="false" onAction="#onClickAddAttach" text="%NEAddAttach" />
+                        <Button mnemonicParsing="false" onAction="#onClickSaveAttach" text="%NESaveAttach" />
+                        <Button mnemonicParsing="false" onAction="#onClickSend" text="%NESend" />
+                     </items>
+                  </ToolBar>
+               </top>
+               <center>
+                  <HTMLEditor fx:id="fishFXHTMLEditor" htmlText="&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body contenteditable=&quot;true&quot;&gt;&lt;/body&gt;&lt;/html&gt;" BorderPane.alignment="CENTER" />
+               </center>
+            </BorderPane>
+         </center>
+      </BorderPane>
+   </children>
+</AnchorPane>

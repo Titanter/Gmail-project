@@ -5,11 +5,13 @@
  */
 package com.tiansuzhong.test.emaildaoimpl;
 
-import com.tiansuzhong.persistence.EmailDAO;
-import com.tiansuzhong.persistence.EmailDAOImpl;
-import com.tiansuzhong.properties.EmailBean;
-import com.tiansuzhong.properties.EmailTableFXBean;
-import com.tiansuzhong.properties.FolderTreeFXBean;
+import com.tiansuzhong.theRoot.persistence.EmailDAO;
+import com.tiansuzhong.theRoot.persistence.EmailDAOImpl;
+import com.tiansuzhong.theRoot.properties.EmailBean;
+import com.tiansuzhong.theRoot.properties.EmailTableFXBean;
+import com.tiansuzhong.theRoot.properties.FolderTreeFXBean;
+import com.tiansuzhong.theRoot.properties.MailConfigFXBean;
+import com.tiansuzhong.theRoot.properties.propertiesmanager.PropertiesManager;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
@@ -42,11 +44,24 @@ import org.slf4j.LoggerFactory;
 public class EmailDAOImplTest {
     private final static Logger LOG = LoggerFactory.getLogger(EmailDAOImplTest.class);
 
-    private final static String URL = "jdbc:mysql://localhost:3306/emaildbtest?characterEncoding=UTF-8&autoReconnect=true&zeroDateTimeBehavior=CONVERT_TO_NULL&useSSL=false&allowPublicKeyRetrieval=true&useTimezone=true&serverTimezone=UTC";
-    private final static String USER = "tiansu";
-    private final static String PASSWORD = "dawson";
+    private static String URL;
+    private static String USER;
+    private static String PASSWORD;
     
-    private EmailDAO DAO = new EmailDAOImpl();
+    private EmailDAO DAO;
+    
+    public EmailDAOImplTest() throws IOException {
+        
+        MailConfigFXBean properties = new MailConfigFXBean();
+        PropertiesManager pm = new PropertiesManager();
+        pm.loadTextProperties(properties, "", "emailConfig");
+        
+        URL = properties.getMysqlURL();
+        USER = properties.getMysqlUser();
+        PASSWORD = properties.getMysqlPassword();
+        
+        DAO = new EmailDAOImpl();
+    }
     
     @Before
     public void seedDatabase() {
@@ -168,7 +183,7 @@ public class EmailDAOImplTest {
     }
     
     @AfterClass
-    public static void seedAfterTestCompleted() {
+    public static void seedAfterTestCompleted() throws IOException {
         LOG.info("@AfterClass seeding");
         new EmailDAOImplTest().seedDatabase();
     }

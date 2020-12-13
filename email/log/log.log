@@ -1,54 +1,95 @@
-[DEBUG] 2020-11-24 23:49:57.008 [JavaFX Application Thread] MainAppFX - Locale = en_US
-[INFO ] 2020-11-24 23:49:57.758 [JavaFX Application Thread] RootController - here1
-[INFO ] 2020-11-24 23:49:57.758 [JavaFX Application Thread] RootController - here2
-[ERROR] 2020-11-24 23:49:57.759 [JavaFX Application Thread] MainAppFX - null
-javafx.fxml.LoadException: 
-/C:/Users/Tian-Su%20Zhong/STUFF/DAWSON%20(Year%204,%20Sem.%201)/517%20(Soft.%20Dev.%20Proj.)/Project/gmail-project/email/target/classes/fxml/RootLayout.fxml
+[DEBUG] 2020-12-12 23:15:33.805 [JavaFX Application Thread] MainAppFX - Locale = en_US
+[INFO ] 2020-12-12 23:15:48.361 [JavaFX Application Thread] MainAppFX - Program started
+[INFO ] 2020-12-12 23:16:19.736 [JavaFX Application Thread] RootController - handleNewEmail called
+[INFO ] 2020-12-12 23:16:22.433 [JavaFX Application Thread] RootController - handleChangeConfig called
+[INFO ] 2020-12-12 23:16:25.611 [JavaFX Application Thread] RootController - handleSaveAttachment called
+[INFO ] 2020-12-12 23:16:33.004 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 1, from = tiansutest1@gmail.com, subject = subject1, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-12 23:16:35.000 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 6, from = tiansutest1@gmail.com, subject = subject2, sendDate = 2020-11-10 19:00:00.0}
+[DEBUG] 2020-12-12 23:30:38.076 [JavaFX Application Thread] MainAppFX - Locale = en_US
+[INFO ] 2020-12-12 23:31:07.517 [JavaFX Application Thread] MainAppFX - Program started
+[INFO ] 2020-12-12 23:31:14.945 [JavaFX Application Thread] RootController - handleNewEmail called
+[ERROR] 2020-12-12 23:31:14.985 [JavaFX Application Thread] RootController - null
+javafx.fxml.LoadException: Error resolving onDragDropped='#dragDropped', either the event handler is not in the Namespace or there is an error in the script.
+/C:/Users/Tian-Su%20Zhong/STUFF/DAWSON%20(Year%204,%20Sem.%201)/517%20(Soft.%20Dev.%20Proj.)/Project/gmail-project/email/target/classes/fxml/NewEmailLayout.fxml:25
 
-	at javafx.fxml.FXMLLoader.constructLoadException(FXMLLoader.java:2707) ~[javafx-fxml-16-ea+1-win.jar:?]
-	at javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2677) ~[javafx-fxml-16-ea+1-win.jar:?]
+	at javafx.fxml.FXMLLoader.constructLoadException(FXMLLoader.java:2703) ~[javafx-fxml-16-ea+1-win.jar:?]
+	at javafx.fxml.FXMLLoader$Element.processEventHandlerAttributes(FXMLLoader.java:620) ~[javafx-fxml-16-ea+1-win.jar:?]
+	at javafx.fxml.FXMLLoader$ValueElement.processEndElement(FXMLLoader.java:780) ~[javafx-fxml-16-ea+1-win.jar:?]
+	at javafx.fxml.FXMLLoader.processEndElement(FXMLLoader.java:2924) ~[javafx-fxml-16-ea+1-win.jar:?]
+	at javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2639) ~[javafx-fxml-16-ea+1-win.jar:?]
 	at javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2548) ~[javafx-fxml-16-ea+1-win.jar:?]
 	at javafx.fxml.FXMLLoader.load(FXMLLoader.java:2517) ~[javafx-fxml-16-ea+1-win.jar:?]
-	at com.tiansuzhong.main.MainAppFX.initRootLayout(MainAppFX.java:63) ~[classes/:?]
-	at com.tiansuzhong.main.MainAppFX.start(MainAppFX.java:36) ~[classes/:?]
-	at com.sun.javafx.application.LauncherImpl.lambda$launchApplication1$9(LauncherImpl.java:846) ~[javafx-graphics-16-ea+1-win.jar:?]
-	at com.sun.javafx.application.PlatformImpl.lambda$runAndWait$12(PlatformImpl.java:455) ~[javafx-graphics-16-ea+1-win.jar:?]
-	at com.sun.javafx.application.PlatformImpl.lambda$runLater$10(PlatformImpl.java:428) ~[javafx-graphics-16-ea+1-win.jar:?]
+	at com.tiansuzhong.theRoot.view.RootController.initNewEmail(RootController.java:177) ~[classes/:?]
+	at com.tiansuzhong.theRoot.view.RootController.handleNewEmail(RootController.java:193) ~[classes/:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:564) ~[?:?]
+	at com.sun.javafx.reflect.Trampoline.invoke(MethodUtil.java:76) ~[javafx-base-16-ea+1-win.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:564) ~[?:?]
+	at com.sun.javafx.reflect.MethodUtil.invoke(MethodUtil.java:273) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.fxml.MethodHelper.invoke(MethodHelper.java:83) ~[javafx-fxml-16-ea+1-win.jar:?]
+	at javafx.fxml.FXMLLoader$MethodHandler.invoke(FXMLLoader.java:1859) ~[javafx-fxml-16-ea+1-win.jar:?]
+	at javafx.fxml.FXMLLoader$ControllerMethodEventHandler.handle(FXMLLoader.java:1729) ~[javafx-fxml-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.CompositeEventHandler.dispatchBubblingEvent(CompositeEventHandler.java:86) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:234) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:191) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:58) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.EventUtil.fireEventImpl(EventUtil.java:74) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.EventUtil.fireEvent(EventUtil.java:49) ~[javafx-base-16-ea+1-win.jar:?]
+	at javafx.event.Event.fireEvent(Event.java:198) ~[javafx-base-16-ea+1-win.jar:?]
+	at javafx.scene.control.MenuItem.fire(MenuItem.java:459) ~[javafx-controls-16-ea+1-win.jar:?]
+	at com.sun.javafx.scene.control.ContextMenuContent$MenuItemContainer.doSelect(ContextMenuContent.java:1385) ~[javafx-controls-16-ea+1-win.jar:?]
+	at com.sun.javafx.scene.control.ContextMenuContent$MenuItemContainer.lambda$createChildren$12(ContextMenuContent.java:1338) ~[javafx-controls-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.CompositeEventHandler$NormalEventHandlerRecord.handleBubblingEvent(CompositeEventHandler.java:247) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.CompositeEventHandler.dispatchBubblingEvent(CompositeEventHandler.java:80) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:234) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:191) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.CompositeEventDispatcher.dispatchBubblingEvent(CompositeEventDispatcher.java:59) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:58) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.EventUtil.fireEventImpl(EventUtil.java:74) ~[javafx-base-16-ea+1-win.jar:?]
+	at com.sun.javafx.event.EventUtil.fireEvent(EventUtil.java:54) ~[javafx-base-16-ea+1-win.jar:?]
+	at javafx.event.Event.fireEvent(Event.java:198) ~[javafx-base-16-ea+1-win.jar:?]
+	at javafx.scene.Scene$MouseHandler.process(Scene.java:3856) ~[javafx-graphics-16-ea+1-win.jar:?]
+	at javafx.scene.Scene.processMouseEvent(Scene.java:1851) ~[javafx-graphics-16-ea+1-win.jar:?]
+	at javafx.scene.Scene$ScenePeerListener.mouseEvent(Scene.java:2584) ~[javafx-graphics-16-ea+1-win.jar:?]
+	at com.sun.javafx.tk.quantum.GlassViewEventHandler$MouseEventNotification.run(GlassViewEventHandler.java:409) ~[javafx-graphics-16-ea+1-win.jar:?]
+	at com.sun.javafx.tk.quantum.GlassViewEventHandler$MouseEventNotification.run(GlassViewEventHandler.java:299) ~[javafx-graphics-16-ea+1-win.jar:?]
 	at java.security.AccessController.doPrivileged(AccessController.java:391) ~[?:?]
-	at com.sun.javafx.application.PlatformImpl.lambda$runLater$11(PlatformImpl.java:427) ~[javafx-graphics-16-ea+1-win.jar:?]
-	at com.sun.glass.ui.InvokeLaterDispatcher$Future.run(InvokeLaterDispatcher.java:96) ~[javafx-graphics-16-ea+1-win.jar:?]
+	at com.sun.javafx.tk.quantum.GlassViewEventHandler.lambda$handleMouseEvent$2(GlassViewEventHandler.java:447) ~[javafx-graphics-16-ea+1-win.jar:?]
+	at com.sun.javafx.tk.quantum.QuantumToolkit.runWithoutRenderLock(QuantumToolkit.java:412) ~[javafx-graphics-16-ea+1-win.jar:?]
+	at com.sun.javafx.tk.quantum.GlassViewEventHandler.handleMouseEvent(GlassViewEventHandler.java:446) ~[javafx-graphics-16-ea+1-win.jar:?]
+	at com.sun.glass.ui.View.handleMouseEvent(View.java:556) ~[javafx-graphics-16-ea+1-win.jar:?]
+	at com.sun.glass.ui.View.notifyMouse(View.java:942) ~[javafx-graphics-16-ea+1-win.jar:?]
 	at com.sun.glass.ui.win.WinApplication._runLoop(Native Method) ~[javafx-graphics-16-ea+1-win.jar:?]
 	at com.sun.glass.ui.win.WinApplication.lambda$runLoop$3(WinApplication.java:174) ~[javafx-graphics-16-ea+1-win.jar:?]
 	at java.lang.Thread.run(Thread.java:832) [?:?]
-Caused by: java.lang.reflect.InvocationTargetException
-	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
-	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:?]
-	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
-	at java.lang.reflect.Method.invoke(Method.java:564) ~[?:?]
-	at com.sun.javafx.reflect.Trampoline.invoke(MethodUtil.java:76) ~[javafx-base-16-ea+1-win.jar:?]
-	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
-	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:?]
-	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
-	at java.lang.reflect.Method.invoke(Method.java:564) ~[?:?]
-	at com.sun.javafx.reflect.MethodUtil.invoke(MethodUtil.java:273) ~[javafx-base-16-ea+1-win.jar:?]
-	at com.sun.javafx.fxml.MethodHelper.invoke(MethodHelper.java:83) ~[javafx-fxml-16-ea+1-win.jar:?]
-	at javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2673) ~[javafx-fxml-16-ea+1-win.jar:?]
-	... 13 more
-Caused by: java.lang.IllegalStateException: Location is not set.
-	at javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2541) ~[javafx-fxml-16-ea+1-win.jar:?]
-	at javafx.fxml.FXMLLoader.load(FXMLLoader.java:2517) ~[javafx-fxml-16-ea+1-win.jar:?]
-	at com.tiansuzhong.views.RootController.initUpperLeftLayout(RootController.java:92) ~[classes/:?]
-	at com.tiansuzhong.views.RootController.initialize(RootController.java:51) ~[classes/:?]
-	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
-	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:?]
-	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
-	at java.lang.reflect.Method.invoke(Method.java:564) ~[?:?]
-	at com.sun.javafx.reflect.Trampoline.invoke(MethodUtil.java:76) ~[javafx-base-16-ea+1-win.jar:?]
-	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
-	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:?]
-	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
-	at java.lang.reflect.Method.invoke(Method.java:564) ~[?:?]
-	at com.sun.javafx.reflect.MethodUtil.invoke(MethodUtil.java:273) ~[javafx-base-16-ea+1-win.jar:?]
-	at com.sun.javafx.fxml.MethodHelper.invoke(MethodHelper.java:83) ~[javafx-fxml-16-ea+1-win.jar:?]
-	at javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2673) ~[javafx-fxml-16-ea+1-win.jar:?]
-	... 13 more
+[DEBUG] 2020-12-12 23:32:43.518 [JavaFX Application Thread] MainAppFX - Locale = en_US
+[INFO ] 2020-12-12 23:32:56.163 [JavaFX Application Thread] MainAppFX - Program started
+[INFO ] 2020-12-12 23:33:10.897 [JavaFX Application Thread] RootController - handleNewEmail called
+[INFO ] 2020-12-12 23:33:16.615 [JavaFX Application Thread] NewEmailController - onClickSave clicked
+[INFO ] 2020-12-12 23:33:18.176 [JavaFX Application Thread] NewEmailController - onClickAddAttach clicked
+[INFO ] 2020-12-12 23:33:20.510 [JavaFX Application Thread] NewEmailController - onClickSaveAttach clicked
+[INFO ] 2020-12-12 23:33:21.837 [JavaFX Application Thread] NewEmailController - onClickSend clicked
+[DEBUG] 2020-12-12 23:36:09.749 [JavaFX Application Thread] MainAppFX - Locale = en_US
+[INFO ] 2020-12-12 23:36:13.735 [JavaFX Application Thread] MainAppFX - Program started
+[INFO ] 2020-12-12 23:36:16.875 [JavaFX Application Thread] RootController - handleNewEmail called
+[INFO ] 2020-12-12 23:36:19.290 [JavaFX Application Thread] NewEmailController - onClickSaveAttach clicked
+[INFO ] 2020-12-12 23:36:20.850 [JavaFX Application Thread] NewEmailController - onClickSend clicked
+[INFO ] 2020-12-12 23:36:24.857 [JavaFX Application Thread] RootController - handleNewEmail called
+[INFO ] 2020-12-12 23:36:31.190 [JavaFX Application Thread] NewEmailController - onClickSaveAttach clicked
+[INFO ] 2020-12-12 23:36:34.463 [JavaFX Application Thread] RootController - handleChangeConfig called
+[INFO ] 2020-12-12 23:36:38.683 [JavaFX Application Thread] ChangeConfigController - onClickSave clicked
