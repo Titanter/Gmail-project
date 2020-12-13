@@ -93,3 +93,303 @@ javafx.fxml.LoadException: Error resolving onDragDropped='#dragDropped', either 
 [INFO ] 2020-12-12 23:36:31.190 [JavaFX Application Thread] NewEmailController - onClickSaveAttach clicked
 [INFO ] 2020-12-12 23:36:34.463 [JavaFX Application Thread] RootController - handleChangeConfig called
 [INFO ] 2020-12-12 23:36:38.683 [JavaFX Application Thread] ChangeConfigController - onClickSave clicked
+[DEBUG] 2020-12-12 23:54:02.128 [JavaFX Application Thread] MainAppFX - Locale = en_US
+[INFO ] 2020-12-12 23:54:22.973 [JavaFX Application Thread] MainAppFX - Program started
+[INFO ] 2020-12-12 23:54:29.615 [JavaFX Application Thread] RootController - handleNewEmail called
+[INFO ] 2020-12-13 08:17:56.706 [main] EmailDAOImplTest - @Before seeding
+[INFO ] 2020-12-13 08:19:14.288 [main] EmailDAOImplTest - testFindByFolder row result = 7
+[INFO ] 2020-12-13 08:19:14.292 [main] EmailDAOImplTest - @Before seeding
+[INFO ] 2020-12-13 08:20:13.005 [main] EmailDAOImplTest - testFindAllFolders row result = Inbox
+[INFO ] 2020-12-13 08:20:13.007 [main] EmailDAOImplTest - @Before seeding
+[INFO ] 2020-12-13 08:21:31.171 [main] EmailDAOImplTest - testFind row result = subject2
+[INFO ] 2020-12-13 08:21:31.177 [main] EmailDAOImplTest - @Before seeding
+[INFO ] 2020-12-13 08:22:48.220 [main] EmailDAOImplTest - testCreate row result = 7
+[INFO ] 2020-12-13 08:22:48.225 [main] EmailDAOImplTest - @Before seeding
+[INFO ] 2020-12-13 08:23:47.165 [main] EmailDAOImplTest - testDelete row result = 1
+[INFO ] 2020-12-13 08:23:47.167 [main] EmailDAOImplTest - @Before seeding
+[INFO ] 2020-12-13 08:24:42.971 [main] EmailDAOImplTest - testFindAllEmails row result = subject1
+[INFO ] 2020-12-13 08:24:42.978 [main] EmailDAOImplTest - @Before seeding
+[INFO ] 2020-12-13 08:25:50.437 [main] EmailDAOImplTest - testUpdate row result = 9
+[INFO ] 2020-12-13 08:25:50.437 [main] EmailDAOImplTest - @AfterClass seeding
+[INFO ] 2020-12-13 08:25:50.453 [main] EmailDAOImplTest - @Before seeding
+[DEBUG] 2020-12-13 08:28:43.434 [JavaFX Application Thread] MainAppFX - Locale = en_US
+[INFO ] 2020-12-13 08:29:17.476 [JavaFX Application Thread] MainAppFX - Program started
+[DEBUG] 2020-12-13 08:31:02.918 [JavaFX Application Thread] MainAppFX - Locale = en_US
+[INFO ] 2020-12-13 08:31:05.821 [JavaFX Application Thread] MainAppFX - Program started
+[DEBUG] 2020-12-13 09:36:21.603 [JavaFX Application Thread] MainAppFX - Locale = en_US
+[INFO ] 2020-12-13 09:36:54.550 [JavaFX Application Thread] MainAppFX - Program started
+[INFO ] 2020-12-13 09:38:08.247 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 4, from = tiansutest1@gmail.com, subject = subject4, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 09:38:13.439 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 5, from = tiansutest1@gmail.com, subject = subject1, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 09:38:14.517 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 4, from = tiansutest1@gmail.com, subject = subject4, sendDate = 2020-11-10 19:00:00.0}
+[DEBUG] 2020-12-13 10:24:11.839 [JavaFX Application Thread] MainAppFX - Locale = en_US
+[INFO ] 2020-12-13 10:24:26.094 [JavaFX Application Thread] MainAppFX - Program started
+[INFO ] 2020-12-13 10:24:53.868 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 10:24:54.259 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 10:25:00.224 [JavaFX Application Thread] TreeController - onClickSent clicked
+[INFO ] 2020-12-13 10:25:00.339 [JavaFX Application Thread] TreeController - onClickSent clicked
+[INFO ] 2020-12-13 10:25:03.934 [JavaFX Application Thread] TreeController - onClickDrafts clicked
+[INFO ] 2020-12-13 10:25:04.050 [JavaFX Application Thread] TreeController - onClickDrafts clicked
+[INFO ] 2020-12-13 10:25:05.034 [JavaFX Application Thread] TreeController - onClickDeleted clicked
+[INFO ] 2020-12-13 10:25:05.043 [JavaFX Application Thread] TreeController - onClickDeleted clicked
+[INFO ] 2020-12-13 10:25:06.197 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 10:25:06.235 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 10:25:06.312 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 10:25:06.335 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 10:25:06.979 [JavaFX Application Thread] TreeController - onClickSent clicked
+[INFO ] 2020-12-13 10:25:06.987 [JavaFX Application Thread] TreeController - onClickSent clicked
+[INFO ] 2020-12-13 10:25:07.022 [JavaFX Application Thread] TreeController - onClickSent clicked
+[INFO ] 2020-12-13 10:25:07.030 [JavaFX Application Thread] TreeController - onClickSent clicked
+[INFO ] 2020-12-13 10:25:07.697 [JavaFX Application Thread] TreeController - onClickDrafts clicked
+[INFO ] 2020-12-13 10:25:07.704 [JavaFX Application Thread] TreeController - onClickDrafts clicked
+[INFO ] 2020-12-13 10:25:07.711 [JavaFX Application Thread] TreeController - onClickDrafts clicked
+[INFO ] 2020-12-13 10:25:07.717 [JavaFX Application Thread] TreeController - onClickDrafts clicked
+[INFO ] 2020-12-13 10:25:08.603 [JavaFX Application Thread] TreeController - onClickDeleted clicked
+[INFO ] 2020-12-13 10:25:08.611 [JavaFX Application Thread] TreeController - onClickDeleted clicked
+[INFO ] 2020-12-13 10:25:08.618 [JavaFX Application Thread] TreeController - onClickDeleted clicked
+[INFO ] 2020-12-13 10:25:08.624 [JavaFX Application Thread] TreeController - onClickDeleted clicked
+[INFO ] 2020-12-13 10:25:14.370 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 16, from = tiansutest1@gmail.com, subject = subject4, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:25:15.283 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 20, from = tiansutest1@gmail.com, subject = subject4, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:25:16.234 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 24, from = tiansutest1@gmail.com, subject = subject4, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:25:19.154 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 10:25:19.182 [JavaFX Application Thread] TableController - showEmailTableDetails
+null
+[INFO ] 2020-12-13 10:25:19.188 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 10:25:19.198 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 10:25:19.250 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 10:25:19.283 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 10:25:19.291 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 10:25:33.000 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 13, from = tiansutest1@gmail.com, subject = subject1, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:25:34.062 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 17, from = tiansutest1@gmail.com, subject = subject1, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:25:36.015 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 25, from = tiansutest1@gmail.com, subject = subject5, sendDate = 2020-11-10 19:00:00.0}
+[DEBUG] 2020-12-13 10:27:17.495 [JavaFX Application Thread] MainAppFX - Locale = en_US
+[INFO ] 2020-12-13 10:27:44.285 [JavaFX Application Thread] MainAppFX - Program started
+[INFO ] 2020-12-13 10:27:59.819 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 10, from = tiansutest1@gmail.com, subject = subject2, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:04.597 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 14, from = tiansutest1@gmail.com, subject = subject2, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:06.220 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 21, from = tiansutest1@gmail.com, subject = subject1, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:08.525 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 20, from = tiansutest1@gmail.com, subject = subject4, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:09.555 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 23, from = tiansutest1@gmail.com, subject = subject3, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:10.124 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 24, from = tiansutest1@gmail.com, subject = subject4, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:11.624 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 9, from = tiansutest1@gmail.com, subject = subject1, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:12.218 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 6, from = tiansutest1@gmail.com, subject = subject2, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:13.170 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 3, from = tiansutest1@gmail.com, subject = subject3, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:14.690 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 10:28:14.700 [JavaFX Application Thread] TableController - showEmailTableDetails
+null
+[INFO ] 2020-12-13 10:28:14.704 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 10:28:18.418 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 25, from = tiansutest1@gmail.com, subject = subject5, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:27.658 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 21, from = tiansutest1@gmail.com, subject = subject1, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:28.719 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 13, from = tiansutest1@gmail.com, subject = subject1, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:30.600 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 25, from = tiansutest1@gmail.com, subject = subject5, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:31.656 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 21, from = tiansutest1@gmail.com, subject = subject1, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:32.787 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 1, from = tiansutest1@gmail.com, subject = subject1, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:33.467 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 9, from = tiansutest1@gmail.com, subject = subject1, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:28:36.057 [JavaFX Application Thread] TreeController - onClickDrafts clicked
+[INFO ] 2020-12-13 10:28:36.173 [JavaFX Application Thread] TableController - showEmailTableDetails
+null
+[INFO ] 2020-12-13 10:28:36.183 [JavaFX Application Thread] TreeController - onClickDrafts clicked
+[INFO ] 2020-12-13 10:29:00.279 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 23, from = tiansutest1@gmail.com, subject = subject3, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:29:03.104 [JavaFX Application Thread] TreeController - onClickDeleted clicked
+[INFO ] 2020-12-13 10:29:03.112 [JavaFX Application Thread] TableController - showEmailTableDetails
+null
+[INFO ] 2020-12-13 10:29:03.115 [JavaFX Application Thread] TreeController - onClickDeleted clicked
+[INFO ] 2020-12-13 10:29:09.777 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 20, from = tiansutest1@gmail.com, subject = subject4, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:29:10.398 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 12, from = tiansutest1@gmail.com, subject = subject4, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:29:11.519 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 16, from = tiansutest1@gmail.com, subject = subject4, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 10:29:23.894 [JavaFX Application Thread] RootController - handleNewEmail called
+[INFO ] 2020-12-13 10:29:36.489 [JavaFX Application Thread] RootController - handleChangeConfig called
+[INFO ] 2020-12-13 10:29:38.300 [JavaFX Application Thread] ChangeConfigController - onClickSave clicked
+[INFO ] 2020-12-13 10:46:33.598 [main] EmailDAOImplTest - @Before seeding
+[INFO ] 2020-12-13 10:49:07.429 [main] EmailDAOImplTest - testFindByFolder row result = 7
+[INFO ] 2020-12-13 10:49:07.434 [main] EmailDAOImplTest - @Before seeding
+[INFO ] 2020-12-13 10:50:30.117 [main] EmailDAOImplTest - testFindAllFolders row result = Inbox
+[INFO ] 2020-12-13 10:50:30.120 [main] EmailDAOImplTest - @Before seeding
+[INFO ] 2020-12-13 10:51:57.227 [main] EmailDAOImplTest - testFind row result = subject2
+[INFO ] 2020-12-13 10:51:57.233 [main] EmailDAOImplTest - @Before seeding
+[INFO ] 2020-12-13 10:52:54.596 [main] EmailDAOImplTest - testCreate row result = 7
+[INFO ] 2020-12-13 10:52:54.603 [main] EmailDAOImplTest - @Before seeding
+[INFO ] 2020-12-13 10:53:42.266 [main] EmailDAOImplTest - testDelete row result = 1
+[INFO ] 2020-12-13 10:53:42.270 [main] EmailDAOImplTest - @Before seeding
+[INFO ] 2020-12-13 10:54:40.790 [main] EmailDAOImplTest - testFindAllEmails row result = subject1
+[INFO ] 2020-12-13 10:54:40.796 [main] EmailDAOImplTest - @Before seeding
+[INFO ] 2020-12-13 10:55:46.870 [main] EmailDAOImplTest - testUpdate row result = 9
+[INFO ] 2020-12-13 10:55:46.871 [main] EmailDAOImplTest - @AfterClass seeding
+[INFO ] 2020-12-13 10:55:46.872 [main] EmailDAOImplTest - @Before seeding
+[ERROR] 2020-12-13 10:57:11.585 [main] SendAndReceive - Unable to send sendingEmail because either send or receive addresses are invalid
+[ERROR] 2020-12-13 10:57:11.586 [main] SendAndReceiveTest - Authentication failed
+java.lang.NullPointerException: null
+	at com.tiansuzhong.test.sendandreceive.SendAndReceiveTest.testSendWithWrongReceive(SendAndReceiveTest.java:550) ~[test-classes/:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:564) ~[?:?]
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59) ~[junit-4.13.jar:4.13]
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56) ~[junit-4.13.jar:4.13]
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17) ~[junit-4.13.jar:4.13]
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26) ~[junit-4.13.jar:4.13]
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413) ~[junit-4.13.jar:4.13]
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137) ~[junit-4.13.jar:4.13]
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115) ~[junit-4.13.jar:4.13]
+	at org.junit.vintage.engine.execution.RunnerExecutor.execute(RunnerExecutor.java:43) ~[junit-vintage-engine-5.6.2.jar:5.6.2]
+	at java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183) ~[?:?]
+	at java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:195) ~[?:?]
+	at java.util.Iterator.forEachRemaining(Iterator.java:133) ~[?:?]
+	at java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1801) ~[?:?]
+	at java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:484) ~[?:?]
+	at java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:474) ~[?:?]
+	at java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:150) ~[?:?]
+	at java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:173) ~[?:?]
+	at java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[?:?]
+	at java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:497) ~[?:?]
+	at org.junit.vintage.engine.VintageTestEngine.executeAllChildren(VintageTestEngine.java:82) ~[junit-vintage-engine-5.6.2.jar:5.6.2]
+	at org.junit.vintage.engine.VintageTestEngine.execute(VintageTestEngine.java:73) ~[junit-vintage-engine-5.6.2.jar:5.6.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:220) ~[junit-platform-launcher-1.3.1.jar:1.3.1]
+	at org.junit.platform.launcher.core.DefaultLauncher.lambda$execute$6(DefaultLauncher.java:188) ~[junit-platform-launcher-1.3.1.jar:1.3.1]
+	at org.junit.platform.launcher.core.DefaultLauncher.withInterceptedStreams(DefaultLauncher.java:202) [junit-platform-launcher-1.3.1.jar:1.3.1]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:181) [junit-platform-launcher-1.3.1.jar:1.3.1]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:128) [junit-platform-launcher-1.3.1.jar:1.3.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:150) [surefire-junit-platform-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:124) [surefire-junit-platform-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384) [surefire-booter-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345) [surefire-booter-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126) [surefire-booter-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418) [surefire-booter-2.22.2.jar:2.22.2]
+[INFO ] 2020-12-13 10:57:19.028 [main] SendAndReceiveTest - javax.mail.util.ByteArrayDataSource@4a6c18ad
+[INFO ] 2020-12-13 10:57:19.029 [main] SendAndReceiveTest - javax.mail.util.ByteArrayDataSource@5e8604bf
+[INFO ] 2020-12-13 10:57:19.029 [main] SendAndReceiveTest - Test 6 Success
+[INFO ] 2020-12-13 10:57:19.029 [main] SendAndReceiveTest - Test 6 Success
+[INFO ] 2020-12-13 10:57:29.346 [main] SendAndReceiveTest - Test 2 Success
+[INFO ] 2020-12-13 10:57:29.347 [main] SendAndReceiveTest - Test 2 Success
+[INFO ] 2020-12-13 10:57:29.347 [main] SendAndReceiveTest - Test 2 Success
+[INFO ] 2020-12-13 10:57:49.335 [main] SendAndReceiveTest - Test 7 Success
+[INFO ] 2020-12-13 10:57:49.335 [main] SendAndReceiveTest - Test 7 Success
+[INFO ] 2020-12-13 10:57:59.579 [main] SendAndReceiveTest - Test 8 Success # 1
+[INFO ] 2020-12-13 10:58:05.247 [main] SendAndReceiveTest - Test 8 Success # 2
+[INFO ] 2020-12-13 10:58:10.846 [main] SendAndReceiveTest - Test 8 Success # 3
+[INFO ] 2020-12-13 10:58:16.474 [main] SendAndReceiveTest - Test 8 Success # 4
+[INFO ] 2020-12-13 10:58:22.594 [main] SendAndReceiveTest - Test 8 Success # 5
+[INFO ] 2020-12-13 10:58:34.821 [main] SendAndReceiveTest - Test 5 Success
+[INFO ] 2020-12-13 10:58:34.822 [main] SendAndReceiveTest - Test 5 Success
+[INFO ] 2020-12-13 10:58:44.899 [main] SendAndReceiveTest - Test 4 Success?
+[INFO ] 2020-12-13 10:58:58.043 [main] SendAndReceiveTest - Addresses in the BCC field received the email, but could not figure out a way to verify that through unit testing. Fix when possible.
+[INFO ] 2020-12-13 10:59:03.724 [main] SendAndReceiveTest - Test 1 Success
+[ERROR] 2020-12-13 10:59:19.184 [main] SendAndReceive - Unable to send sendingEmail because either send or receive addresses are invalid
+[ERROR] 2020-12-13 10:59:19.185 [main] SendAndReceiveTest - Authentication failed
+java.lang.NullPointerException: null
+	at com.tiansuzhong.test.sendandreceive.SendAndReceiveTest.testSendWithBadBean(SendAndReceiveTest.java:607) ~[test-classes/:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:564) ~[?:?]
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59) ~[junit-4.13.jar:4.13]
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56) ~[junit-4.13.jar:4.13]
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17) ~[junit-4.13.jar:4.13]
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26) ~[junit-4.13.jar:4.13]
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306) ~[junit-4.13.jar:4.13]
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413) ~[junit-4.13.jar:4.13]
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137) ~[junit-4.13.jar:4.13]
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115) ~[junit-4.13.jar:4.13]
+	at org.junit.vintage.engine.execution.RunnerExecutor.execute(RunnerExecutor.java:43) ~[junit-vintage-engine-5.6.2.jar:5.6.2]
+	at java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183) ~[?:?]
+	at java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:195) ~[?:?]
+	at java.util.Iterator.forEachRemaining(Iterator.java:133) ~[?:?]
+	at java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1801) ~[?:?]
+	at java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:484) ~[?:?]
+	at java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:474) ~[?:?]
+	at java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:150) ~[?:?]
+	at java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:173) ~[?:?]
+	at java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[?:?]
+	at java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:497) ~[?:?]
+	at org.junit.vintage.engine.VintageTestEngine.executeAllChildren(VintageTestEngine.java:82) ~[junit-vintage-engine-5.6.2.jar:5.6.2]
+	at org.junit.vintage.engine.VintageTestEngine.execute(VintageTestEngine.java:73) ~[junit-vintage-engine-5.6.2.jar:5.6.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:220) ~[junit-platform-launcher-1.3.1.jar:1.3.1]
+	at org.junit.platform.launcher.core.DefaultLauncher.lambda$execute$6(DefaultLauncher.java:188) ~[junit-platform-launcher-1.3.1.jar:1.3.1]
+	at org.junit.platform.launcher.core.DefaultLauncher.withInterceptedStreams(DefaultLauncher.java:202) [junit-platform-launcher-1.3.1.jar:1.3.1]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:181) [junit-platform-launcher-1.3.1.jar:1.3.1]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:128) [junit-platform-launcher-1.3.1.jar:1.3.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:150) [surefire-junit-platform-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:124) [surefire-junit-platform-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384) [surefire-booter-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345) [surefire-booter-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126) [surefire-booter-2.22.2.jar:2.22.2]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418) [surefire-booter-2.22.2.jar:2.22.2]
+[INFO ] 2020-12-13 10:59:29.386 [main] SendAndReceiveTest - Test 3 Success
+[INFO ] 2020-12-13 10:59:29.386 [main] SendAndReceiveTest - Test 3 Success
+[DEBUG] 2020-12-13 11:03:36.979 [JavaFX Application Thread] MainAppFX - Locale = en_US
+[INFO ] 2020-12-13 11:03:53.185 [JavaFX Application Thread] MainAppFX - Program started
+[INFO ] 2020-12-13 11:03:59.744 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 11:03:59.754 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 11:04:01.009 [JavaFX Application Thread] TreeController - onClickDrafts clicked
+[INFO ] 2020-12-13 11:04:01.051 [JavaFX Application Thread] TreeController - onClickDrafts clicked
+[INFO ] 2020-12-13 11:04:02.283 [JavaFX Application Thread] TreeController - onClickDeleted clicked
+[INFO ] 2020-12-13 11:04:02.440 [JavaFX Application Thread] TreeController - onClickDeleted clicked
+[INFO ] 2020-12-13 11:04:03.243 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 11:04:03.318 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 11:04:03.338 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 11:04:03.465 [JavaFX Application Thread] TreeController - onClickInbox clicked
+[INFO ] 2020-12-13 11:04:06.730 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 13, from = tiansutest1@gmail.com, subject = subject1, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 11:04:08.995 [JavaFX Application Thread] TableController - showEmailTableDetails
+EmailTableFXBean{ id = 21, from = tiansutest1@gmail.com, subject = subject1, sendDate = 2020-11-10 19:00:00.0}
+[INFO ] 2020-12-13 11:04:10.323 [JavaFX Application Thread] TreeController - onClickDrafts clicked
+[INFO ] 2020-12-13 11:04:10.331 [JavaFX Application Thread] TableController - showEmailTableDetails
+null
+[INFO ] 2020-12-13 11:04:10.334 [JavaFX Application Thread] TreeController - onClickDrafts clicked
+[INFO ] 2020-12-13 11:04:10.394 [JavaFX Application Thread] TreeController - onClickDrafts clicked
+[INFO ] 2020-12-13 11:04:10.403 [JavaFX Application Thread] TreeController - onClickDrafts clicked
+[INFO ] 2020-12-13 11:04:15.824 [JavaFX Application Thread] RootController - handleNewEmail called
+[INFO ] 2020-12-13 11:04:20.347 [JavaFX Application Thread] RootController - handleChangeConfig called
+[INFO ] 2020-12-13 11:04:22.041 [JavaFX Application Thread] ChangeConfigController - onClickSave clicked

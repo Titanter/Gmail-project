@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.tiansuzhong.test.sendandreceive.SendAndReceiveTest
 -------------------------------------------------------------------------------
-Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 192.487 s - in com.tiansuzhong.test.sendandreceive.SendAndReceiveTest
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 167.472 s - in com.tiansuzhong.test.sendandreceive.SendAndReceiveTest

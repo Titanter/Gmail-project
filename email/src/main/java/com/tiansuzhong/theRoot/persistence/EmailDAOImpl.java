@@ -20,6 +20,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
+ * Persistence methods to manipulate database information
  *
  * @author Tian-Su Zhong
  */
@@ -237,6 +238,50 @@ public class EmailDAOImpl implements EmailDAO {
         //LOG.info("setEmailAttach() end");
 
         return emailBean;
+    }
+    
+    /**
+     * Retrieve one record from the given table based on the primary key
+     *
+     * @param id
+     * @return The MailConfigBean object
+     * @throws java.sql.SQLException
+     */
+    @Override
+    public ObservableList<EmailTableFXBean> findByFolder(String toFind) throws SQLException {
+
+        //LOG.info("find() start");
+
+         ObservableList<EmailTableFXBean> results = FXCollections.observableArrayList();
+
+        String selectQuery = "SELECT E.id, E.fromEmail, E.subject, E.sendDate, E.textMessage, E.htmlMessage "
+                + "FROM email E "
+                + "JOIN emailToFolders ON E.id = emailId "
+                + "JOIN folders F ON folderId = F.id "
+                + "WHERE F.Folder = ?";
+
+        try ( Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);  PreparedStatement pStatement = connection.prepareStatement(selectQuery);) {
+
+            pStatement.setString(1, toFind);
+
+            try ( ResultSet resultSet = pStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    EmailTableFXBean temp = new EmailTableFXBean();
+                    temp.setId(resultSet.getInt("id"));
+                    temp.setFrom(resultSet.getString("fromEmail"));
+                    temp.setSubject(resultSet.getString("subject"));
+                    temp.setSendDate((resultSet.getTimestamp("sendDate")).toString());
+                    results.add(temp);
+                }
+            }
+        }
+        
+        for(EmailTableFXBean bean : results){
+            bean.setEmailList(results);
+        }
+
+        //LOG.info("find() end. Results: " + results.size());
+        return results;
     }
     
     @Override

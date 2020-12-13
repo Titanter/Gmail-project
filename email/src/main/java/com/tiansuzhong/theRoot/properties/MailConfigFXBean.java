@@ -4,7 +4,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
 /**
- * JavaFX Bean for JAG Properties
+ * JavaFX Bean version of MailConfigBean
  *
  * @author Tian-Su Zhong
  */

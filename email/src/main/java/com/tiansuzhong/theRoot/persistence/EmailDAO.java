@@ -9,6 +9,8 @@ import java.util.ArrayList;
 import javafx.collections.ObservableList;
 
 /**
+ * 
+ * Persistence class template
  *
  * @author Tian-Su Zhong
  */
@@ -19,6 +21,8 @@ public interface EmailDAO {
 
     // Read
     public ArrayList<EmailBean> find(String toFind) throws SQLException;
+    
+    public ObservableList<EmailTableFXBean> findByFolder(String toFind) throws SQLException;
     
     public ObservableList<EmailTableFXBean> findAllEmails() throws SQLException;
     

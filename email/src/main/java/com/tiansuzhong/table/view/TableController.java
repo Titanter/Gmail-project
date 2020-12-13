@@ -1,5 +1,6 @@
 package com.tiansuzhong.table.view;
 
+import com.tiansuzhong.html.view.HTMLController;
 import java.sql.SQLException;
 import java.util.ResourceBundle;
 
@@ -20,16 +21,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * This controller began its life as part of a standalone display of a container
- * with a menu, tool bar and HTML editor. It is now part of another container.
+ * Email Table FXML Controller
  *
- * A method was added to allow access to the TreeView object.
- *
- * I18N is added but the HTMLEditor will only appear in a target language if the
- * program runs on an OS in that language.
- *
- * @author Ken Fogel
- * @version 1.1
+ * @author Tian-Su Zhong
  *
  */
 public class TableController {
@@ -37,6 +31,8 @@ public class TableController {
     private final static Logger LOG = LoggerFactory.getLogger(TableController.class);
 
     private EmailDAO emailDAO;
+    
+    private HTMLController htmlController;
 
     @FXML
     private ResourceBundle resources;
@@ -118,15 +114,34 @@ public class TableController {
     public void setEmailDAO(EmailDAO emailDAO) throws SQLException {
         this.emailDAO = emailDAO;
     }
+    
+    public void setHTMLController(HTMLController htmlController) {
+        this.htmlController = htmlController;
+    }
 
     /**
      * The table displays the emailTable data
      *
      * @throws SQLException
      */
-    public void displayTheTable() throws SQLException {
-        // Add observable list data to the table
+    public void displayFullTable() throws SQLException {
         emailDataTable.setItems(this.emailDAO.findAllEmails());
+    }
+    
+    public void displayInboxTable() throws SQLException {
+        emailDataTable.setItems(this.emailDAO.findByFolder("Inbox"));
+    }
+    
+    public void displaySentTable() throws SQLException {
+        emailDataTable.setItems(this.emailDAO.findByFolder("Sent"));
+    }
+    
+    public void displayDraftsTable() throws SQLException {
+        emailDataTable.setItems(this.emailDAO.findByFolder("Drafts"));
+    }
+    
+    public void displayDeletedTable() throws SQLException {
+        emailDataTable.setItems(this.emailDAO.findByFolder("Deleted"));
     }
 
     /**
@@ -164,6 +179,7 @@ public class TableController {
      */
     private void showEmailTableDetails(EmailTableFXBean emailTableData) {
         LOG.info("showEmailTableDetails\n" + emailTableData);
+        this.htmlController.displayEmail(emailTableData);
     }
 
 }

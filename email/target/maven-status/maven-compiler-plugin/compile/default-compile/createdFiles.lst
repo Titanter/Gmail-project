@@ -13,6 +13,7 @@ com\tiansuzhong\theRoot\view\RootController.class
 com\tiansuzhong\tree\view\TreeController$1.class
 com\tiansuzhong\theRoot\properties\EmailTableFXBean.class
 com\tiansuzhong\theRoot\persistence\EmailDAOImpl.class
+com\tiansuzhong\tree\view\TreeController$1$1.class
 com\tiansuzhong\theRoot\properties\MailConfigFXBean.class
 com\tiansuzhong\theRoot\properties\HTMLTextFXBean.class
 com\tiansuzhong\theRoot\properties\propertiesmanager\PropertiesManager.class

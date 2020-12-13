@@ -38,6 +38,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
+ * 
+ * Persistence tests
  *
  * @author Tian-Su Zhong
  */
@@ -87,6 +89,18 @@ public class EmailDAOImplTest {
         LOG.info("testFind row result = "+result);
         
         assertEquals("testFind: ", "subject2", result);
+    }
+    
+    //@Ignore
+    @Test
+    public void testFindByFolder() throws SQLException {
+        
+        ObservableList<EmailTableFXBean> temp = DAO.findByFolder("Inbox");
+        int result = temp.size();
+        
+        LOG.info("testFindByFolder row result = "+result);
+        
+        assertEquals("testFindByFolder: ", 7, result);
     }
     
     //@Ignore
