@@ -32,14 +32,14 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Label text="%HTMLTo" />
+                  <Label text="%HTMLFrom" />
                   <Label text="%HTMLCC" GridPane.rowIndex="1" />
-                  <Label text="%HTMLBCC" GridPane.rowIndex="2" />
+                  <Label text="%HTMLDate" GridPane.rowIndex="2" />
                   <Label text="%HTMLSubject" GridPane.rowIndex="3" />
-                  <TextField GridPane.columnIndex="1" />
-                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <TextField fx:id="htmlFrom" GridPane.columnIndex="1" />
+                  <TextField fx:id="htmlCC" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <TextField fx:id="htmlDate" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <TextField fx:id="htmlSubject" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                </children>
             </GridPane>
          </top>

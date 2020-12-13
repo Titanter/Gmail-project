@@ -8,7 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * FXML Controller class
+ * New Email Menu FXML Controller class
  *
  * @author Tian-Su Zhong
  */

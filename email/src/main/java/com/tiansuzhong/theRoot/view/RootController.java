@@ -55,10 +55,12 @@ public class RootController {
 
         // Tell the tree about the table
         setTableControllerToTree();
+        
+        tableController.setHTMLController(HTMLController);
 
         try {
             treeController.displayTree();
-            tableController.displayTheTable();
+            tableController.displayFullTable();
         } catch (SQLException ex) {
             LOG.error("initialize error", ex);
             errorAlert("initialize()");

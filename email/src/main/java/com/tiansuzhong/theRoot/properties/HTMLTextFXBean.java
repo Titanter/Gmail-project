@@ -4,6 +4,8 @@ import java.util.Objects;
 import javafx.beans.property.StringProperty;
 
 /**
+ * 
+ * 
  *
  * @author Tian-Su Zhong
  */

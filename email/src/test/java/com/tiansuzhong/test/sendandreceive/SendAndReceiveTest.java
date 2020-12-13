@@ -252,20 +252,6 @@ public class SendAndReceiveTest {
 
         if (receivedFrom.equals(sentFrom)) {
             if (receivedTo.equals(sentTo)) {
-                /*
-                for(int i = 0; i < sent.bcc().length; i++){
-                    sentBCC = sent.bcc()[i].getEmail().trim();
-                    receivedBCC = received.bcc()[i].getEmail().trim();
-                    if(sentBCC.equals(receivedBCC)){
-                        log.info("Test 4 Success");
-                        test = true;
-                    }else{
-                        log.info("Test 4 Fail");
-                        test = false;
-                        break;
-                    }
-                }
-                 */
 
                 if (received.subject().equals(sent.subject())) {
                     for (int i = 0; i < sent.messages().size(); i++) {
@@ -735,5 +721,6 @@ public class SendAndReceiveTest {
             log.error("Threaded sleep failed", e);
         }
     }
+    
 
 }

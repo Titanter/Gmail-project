@@ -2,6 +2,8 @@ package com.tiansuzhong.theRoot;
 
 /**
  *
+ * Calls the start method
+ * 
  * @author Tian-Su Zhong
  */
 public class MainApp {

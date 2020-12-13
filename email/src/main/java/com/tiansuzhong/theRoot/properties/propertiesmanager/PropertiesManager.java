@@ -14,10 +14,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Example of a class to manage properties
  *
  * @author Tian-Su Zhong
- *
  */
 public class PropertiesManager {
     // Real programmers use logging, not System.out.println

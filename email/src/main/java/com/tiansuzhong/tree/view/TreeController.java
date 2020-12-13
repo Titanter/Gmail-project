@@ -18,21 +18,15 @@ import javafx.scene.input.TransferMode;
 import com.tiansuzhong.table.view.TableController;
 import com.tiansuzhong.theRoot.properties.FolderTreeFXBean;
 import com.tiansuzhong.theRoot.persistence.EmailDAO;
+import java.util.logging.Level;
+import javafx.event.EventHandler;
 import javafx.scene.input.DragEvent;
+import javafx.scene.input.MouseEvent;
 
 /**
- * This controller began its life as part of a standalone display of a container
- * with a menu, tool bar and HTML editor. It is now part of another container.
+ * Folder Tree FXML Controller
  *
- * A method was added to allow the RootLayoutController to pass in a reference
- * to the TableController
- *
- * i18n added
- *
- * Added drag and drop
- *
- * @author Ken Fogel
- * @version 1.2
+ * @author Tian-Su Zhong
  *
  */
 public class TreeController {
@@ -40,6 +34,7 @@ public class TreeController {
     private final static Logger LOG = LoggerFactory.getLogger(TreeController.class);
 
     private EmailDAO emailDAO;
+
     private TableController tableController;
 
     @FXML
@@ -68,6 +63,16 @@ public class TreeController {
                 if (item != null) {
                     setText(item.getFolderName());
                     setGraphic(getTreeItem().getGraphic());
+                    addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
+                        @Override
+                        public void handle(MouseEvent event) {
+                            try {
+                                showFolderEmails(item);
+                            } catch (SQLException ex) {
+                                java.util.logging.Logger.getLogger(TreeController.class.getName()).log(Level.SEVERE, null, ex);
+                            }
+                        }
+                    });
                 } else {
                     setText("");
                     setGraphic(null);
@@ -131,9 +136,8 @@ public class TreeController {
 
     /**
      * The RootLayoutController calls this method to provide a reference to the
-     * TableController from which it can request a reference to the
-     * TreeView. With theTreeView reference it can change the selection in the
-     * TableView.
+     * TableController from which it can request a reference to the TreeView.
+     * With theTreeView reference it can change the selection in the TableView.
      *
      * @param tableController
      */
@@ -147,6 +151,7 @@ public class TreeController {
      * @throws SQLException
      */
     public void displayTree() throws SQLException {
+
         // Retrieve the list of folders
         ObservableList<FolderTreeFXBean> folders = emailDAO.findAllFolders();
 
@@ -164,23 +169,19 @@ public class TreeController {
         treeView.getRoot().setExpanded(true);
     }
 
-    @FXML
-    private void onClickInbox() {
-        LOG.info("onClickInbox clicked");
-    }
-    
-    @FXML
-    private void onClickSent() {
-        LOG.info("onClickSent clicked");
-    }
-    
-    @FXML
-    private void onClickDrafts() {
-        LOG.info("onClickDrafts clicked");
-    }
-    
-    @FXML
-    private void onClickDeleted() {
-        LOG.info("onClickDeleted clicked");
+    private void showFolderEmails(FolderTreeFXBean bean) throws SQLException {
+        if (bean.getFolderName().equals("Inbox")) {
+            LOG.info("onClickInbox clicked");
+            this.tableController.displayInboxTable();
+        } else if (bean.getFolderName().equals("Sent")) {
+            LOG.info("onClickSent clicked");
+            this.tableController.displaySentTable();
+        } else if (bean.getFolderName().equals("Drafts")) {
+            LOG.info("onClickDrafts clicked");
+            this.tableController.displayDraftsTable();
+        } else if (bean.getFolderName().equals("Deleted")) {
+            LOG.info("onClickDeleted clicked");
+            this.tableController.displayDeletedTable();
+        }
     }
 }
