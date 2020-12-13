@@ -1,3 +1,5 @@
+USE emaildbtest;
+
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS email;
 DROP TABLE IF EXISTS addresses;
